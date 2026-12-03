@@ -88,6 +88,7 @@ export function StudioInfo() {
                 {/* Right Column: Google Map */}
                 <div className="w-full lg:flex-1 h-[400px] lg:h-auto min-h-[450px] overflow-hidden rounded-xl lg:rounded-2xl relative shadow-lg border border-foreground/10 self-stretch">
                     <iframe
+                        title="RapSora Technologies office location on Google Maps"
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3571.5537192844636!2d80.35601237400012!3d26.47011077897381!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c3900188ee45b%3A0xd81ca98e862c02e!2sRapSora%20Technologies%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1785700097040!5m2!1sen!2sin"
                         width="100%"
                         height="100%"

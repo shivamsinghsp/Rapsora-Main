@@ -24,7 +24,8 @@ export function CustomCursor() {
         if (!mounted) return;
 
         const mediaQuery = window.matchMedia('(pointer: fine)');
-        if (!mediaQuery.matches) return;
+        const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (!mediaQuery.matches || reduceMotionQuery.matches) return;
 
         const moveCursor = (e: MouseEvent) => {
             cursorX.set(e.clientX);

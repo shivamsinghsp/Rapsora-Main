@@ -177,13 +177,6 @@
     font-family: var(--font-satoshi), sans-serif;
   }
 
-  /* Hide OS cursor on desktop for custom cursor */
-  @media (pointer: fine) and (min-width: 1024px) {
-    * {
-      cursor: none !important;
-    }
-  }
-
   /* Headings use Gilroy (brand typeface) */
   h1,
   h2,

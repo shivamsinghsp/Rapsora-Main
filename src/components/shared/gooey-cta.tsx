@@ -25,7 +25,7 @@ export function GooeyCTA({
     text = 'Start a project',
     className,
     pillColorClass = "bg-primary",
-    textColorClass = "text-white",
+    textColorClass = "text-primary-foreground",
     as = 'link',
     type = 'button',
     onClick,

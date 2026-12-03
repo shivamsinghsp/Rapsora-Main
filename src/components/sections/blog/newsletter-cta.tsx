@@ -84,10 +84,14 @@ export function NewsletterCTA() {
 
                             {/* Response Messaging */}
                             {(status === 'success' || status === 'error') && (
-                                <motion.p 
+                                <motion.p
+                                    role={status === 'error' ? 'alert' : 'status'}
+                                    aria-live="polite"
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className={`absolute left-0 -bottom-8 text-sm font-medium ${status === 'success' ? 'text-green-200' : 'text-red-200'}`}
+                                    className={`absolute left-0 -bottom-11 inline-flex items-center rounded-full bg-background px-4 py-1.5 text-xs sm:text-sm font-semibold shadow-sm ${
+                                        status === 'success' ? 'text-emerald-800' : 'text-red-700'
+                                    }`}
                                 >
                                     {msg}
                                 </motion.p>
