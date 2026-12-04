@@ -38,13 +38,13 @@ function DesktopNavLink({
     link,
     isActive,
     isScrolled,
-    isHome,
+    onDarkHero,
     onMouseEnter,
 }: {
     link: NavLinkItem;
     isActive: boolean;
     isScrolled: boolean;
-    isHome?: boolean;
+    onDarkHero?: boolean;
     onMouseEnter: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
 }) {
     return (
@@ -56,7 +56,7 @@ function DesktopNavLink({
                 'transition-all duration-300 focus-visible:outline-none',
                 isActive
                     ? 'text-primary'
-                    : (isScrolled || !isHome) 
+                    : (isScrolled || !onDarkHero) 
                         ? 'text-foreground/75 hover:text-foreground' 
                         : 'text-white/80 hover:text-white'
             )}
@@ -185,7 +185,8 @@ function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
 ═══════════════════════════════════════════════════════════════ */
 export function Header() {
     const pathname = usePathname();
-    const isHome = pathname === '/';
+    // Routes whose top section is dark: header text starts white until scrolled.
+    const onDarkHero = pathname === '/' || pathname === '/contact';
     const { isScrolled, isHidden } = useScrollPosition(40, 0.6);
     const [mobileOpen, setMobileOpen] = useState(false);
     const closeMobile = useCallback(() => setMobileOpen(false), []);
@@ -264,7 +265,7 @@ export function Header() {
 
                         {/* ── LEFT: Logo ────────────────────────────── */}
                         <div className="flex flex-1 items-center justify-start">
-                            <Logo variant={isHome && !isScrolled ? 'white' : 'black'} />
+                            <Logo variant={onDarkHero && !isScrolled ? 'white' : 'black'} />
                         </div>
 
                         {/* ── CENTRE: Nav links ────────────────────── */}
@@ -301,7 +302,7 @@ export function Header() {
                                         link={link}
                                         isActive={pathname === link.href}
                                         isScrolled={isScrolled}
-                                        isHome={isHome}
+                                        onDarkHero={onDarkHero}
                                         onMouseEnter={handleLinkHover}
                                     />
                                 );
@@ -319,7 +320,7 @@ export function Header() {
                             <button
                                 className={cn(
                                     "relative z-[60] flex h-10 w-10 items-center justify-center rounded-full transition-colors lg:hidden",
-                                    (isScrolled || !isHome) ? "text-foreground/60 hover:text-foreground hover:bg-foreground/[0.06]" : "text-white/80 hover:text-white hover:bg-white/10"
+                                    (isScrolled || !onDarkHero) ? "text-foreground/60 hover:text-foreground hover:bg-foreground/[0.06]" : "text-white/80 hover:text-white hover:bg-white/10"
                                 )}
                                 onClick={() => setMobileOpen(!mobileOpen)}
                                 aria-label="Toggle menu"
