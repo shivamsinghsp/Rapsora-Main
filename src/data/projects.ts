@@ -1,3 +1,54 @@
+import type { ShowcaseTheme } from './hero-showcase';
+
+/**
+ * PROJECTS — single source of truth for RapSora's case studies.
+ *
+ * Used by the homepage hero showcase, the "Our Work" rail, the work page
+ * and the featured-work sections.
+ *
+ * To feature a project in the homepage hero, give it a `showcase` block
+ * with `enabled: true`. Everything else in the hero is derived from the
+ * project, so adding or reordering a slide is a data-only change.
+ * Hero timing (autoplay, interval) and colour themes live in
+ * ./hero-showcase.ts. Full guide: ./HERO-SHOWCASE.md.
+ */
+
+/** A contextual photo for a hero slide. */
+export interface ShowcasePhoto {
+    src: string;
+    /** Describe what the photo shows (read by screen readers). */
+    alt: string;
+    /** Short label on the photo card, e.g. "Fresh supply, tracked live". */
+    caption?: string;
+}
+
+/** Optional homepage-hero settings for a project. */
+export interface ProjectShowcase {
+    /** Show this project as a slide in the homepage hero. */
+    enabled: boolean;
+    /** Slide position; lower numbers come first. */
+    order: number;
+    /** Card heading. Defaults to "<title> — <subtitle>". */
+    headline?: string;
+    /** Card text. Defaults to `description`. Keep it to ~3–5 lines. */
+    summary?: string;
+    /** Screenshot shown on the laptop (16:10, top of the page). Defaults to `image`. */
+    desktopImage?: string;
+    /** Optional mobile screenshot; adds a phone next to the laptop. */
+    mobileImage?: string;
+    /**
+     * Optional photo that sets the scene for the project (its industry,
+     * product or people), shown as a floating card beside the laptop.
+     * Any https URL from an allowed image host works (next.config.ts):
+     * Unsplash, Cloudinary. Wide (4:3) photos crop best.
+     */
+    photo?: ShowcasePhoto;
+    /** Background colour theme for the slide (see SHOWCASE_THEMES). */
+    theme: ShowcaseTheme;
+    /** Public URL of the live product; adds a "Visit live site" button. */
+    liveUrl?: string;
+}
+
 export interface Project {
     id: string;
     title: string;
@@ -13,6 +64,8 @@ export interface Project {
     tags: string[];
     metric?: string;
     metricLabel?: string;
+    /** Homepage hero slide settings (omit to keep the project out of the hero). */
+    showcase?: ProjectShowcase;
 }
 
 export const PROJECTS: Project[] = [
@@ -29,7 +82,18 @@ export const PROJECTS: Project[] = [
         client: 'Take Smart',
         tags: ['Platform', 'Automation', 'Operations'],
         metric: '↑ 3x order efficiency',
-        metricLabel: 'Operational boost'
+        metricLabel: 'Operational boost',
+        showcase: {
+            enabled: true,
+            order: 1,
+            headline: 'Take Smart — digitizing a modern grocery supply chain',
+            theme: 'mint',
+            photo: {
+                src: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=80&auto=format&fit=crop',
+                alt: 'Fresh fruit and vegetables stacked on supermarket shelves',
+                caption: 'Grocery supply, tracked end to end',
+            },
+        },
     },
     {
         id: 'hridika-jewellers',
@@ -44,7 +108,18 @@ export const PROJECTS: Project[] = [
         client: 'Hridika Jewels',
         tags: ['E-commerce', 'Branding', 'Luxury'],
         metric: '↑ 2x conversions',
-        metricLabel: 'Sales growth'
+        metricLabel: 'Sales growth',
+        showcase: {
+            enabled: true,
+            order: 3,
+            headline: 'Hridika Jewels — a luxury jewellery brand, made digital',
+            theme: 'blush',
+            photo: {
+                src: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=900&q=80&auto=format&fit=crop',
+                alt: 'Fine jewellery displayed on a soft background',
+                caption: 'Luxury collections, sold online',
+            },
+        },
     },
     {
         id: 'shynr-consultancy',
@@ -59,7 +134,18 @@ export const PROJECTS: Project[] = [
         client: 'Shynr',
         tags: ['Website', 'UI/UX', 'Automation'],
         metric: '↑ 180% applications',
-        metricLabel: 'Application rate'
+        metricLabel: 'Application rate',
+        showcase: {
+            enabled: true,
+            order: 2,
+            headline: 'Shynr — a modern hiring & consultancy experience',
+            theme: 'sky',
+            photo: {
+                src: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=900&q=80&auto=format&fit=crop',
+                alt: 'Smiling professional in a modern office',
+                caption: 'Candidates and employers, matched',
+            },
+        },
     },
     {
         id: 'kanpur-architect',
@@ -74,6 +160,17 @@ export const PROJECTS: Project[] = [
         client: 'Kanpur Architect',
         tags: ['Architecture', 'Website', 'UI/UX'],
         metric: '↑ 2.8x inquiries',
-        metricLabel: 'Project inquiries'
+        metricLabel: 'Project inquiries',
+        showcase: {
+            enabled: true,
+            order: 4,
+            headline: 'Kanpur Architect — a high-end portfolio for architecture',
+            theme: 'sand',
+            photo: {
+                src: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=80&auto=format&fit=crop',
+                alt: 'Architectural drawings and plans on a desk',
+                caption: 'Plans to portfolio',
+            },
+        },
     }
 ];
