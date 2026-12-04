@@ -1,4 +1,4 @@
-import { PROJECTS, type Project } from './projects';
+import { PROJECTS, type Project, type ShowcasePhoto } from './projects';
 
 /**
  * Homepage hero — project showcase settings.
@@ -75,6 +75,7 @@ export interface ShowcaseSlide {
     summary: string;
     desktopImage: string;
     mobileImage?: string;
+    photo?: ShowcasePhoto;
     theme: (typeof SHOWCASE_THEMES)[ShowcaseTheme];
     accent: string;
     tags: string[];
@@ -94,6 +95,7 @@ function toSlide(project: Project): ShowcaseSlide {
         summary: s.summary ?? project.description,
         desktopImage: s.desktopImage ?? project.image,
         mobileImage: s.mobileImage,
+        photo: s.photo,
         theme: SHOWCASE_THEMES[s.theme] ?? SHOWCASE_THEMES.lavender,
         accent: project.color,
         tags: project.tags,
@@ -104,10 +106,32 @@ function toSlide(project: Project): ShowcaseSlide {
     };
 }
 
+/**
+ * Development-only checks: a slide that is set up wrong is reported in the
+ * `npm run dev` terminal instead of failing silently.
+ */
+function warnAboutSetup(projects: Project[]) {
+    if (process.env.NODE_ENV === 'production') return;
+    const seen = new Map<number, string>();
+    for (const p of projects) {
+        const s = p.showcase!;
+        const where = `[hero showcase] "${p.id}"`;
+        if (!(s.theme in SHOWCASE_THEMES)) {
+            console.warn(`${where}: unknown theme "${s.theme}". Use one of: ${Object.keys(SHOWCASE_THEMES).join(', ')}.`);
+        }
+        if (!(s.desktopImage ?? p.image)) console.warn(`${where}: no screenshot (set showcase.desktopImage or image).`);
+        if (s.photo && !s.photo.alt) console.warn(`${where}: photo needs alt text.`);
+        const other = seen.get(s.order);
+        if (other) console.warn(`${where}: shares order ${s.order} with "${other}".`);
+        seen.set(s.order, p.id);
+    }
+}
+
 /** Enabled showcase projects, in `showcase.order`. */
 export function getShowcaseSlides(projects: Project[] = PROJECTS): ShowcaseSlide[] {
-    return projects
-        .filter((p) => p.showcase?.enabled)
+    const enabled = projects.filter((p) => p.showcase?.enabled);
+    warnAboutSetup(enabled);
+    return enabled
         .sort((a, b) => a.showcase!.order - b.showcase!.order)
         .slice(0, HERO_SHOWCASE_SETTINGS.maxSlides)
         .map(toSlide);

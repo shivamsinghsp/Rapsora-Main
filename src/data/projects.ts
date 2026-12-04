@@ -10,8 +10,17 @@ import type { ShowcaseTheme } from './hero-showcase';
  * with `enabled: true`. Everything else in the hero is derived from the
  * project, so adding or reordering a slide is a data-only change.
  * Hero timing (autoplay, interval) and colour themes live in
- * ./hero-showcase.ts.
+ * ./hero-showcase.ts. Full guide: ./HERO-SHOWCASE.md.
  */
+
+/** A contextual photo for a hero slide. */
+export interface ShowcasePhoto {
+    src: string;
+    /** Describe what the photo shows (read by screen readers). */
+    alt: string;
+    /** Short label on the photo card, e.g. "Fresh supply, tracked live". */
+    caption?: string;
+}
 
 /** Optional homepage-hero settings for a project. */
 export interface ProjectShowcase {
@@ -27,6 +36,13 @@ export interface ProjectShowcase {
     desktopImage?: string;
     /** Optional mobile screenshot; adds a phone next to the laptop. */
     mobileImage?: string;
+    /**
+     * Optional photo that sets the scene for the project (its industry,
+     * product or people), shown as a floating card beside the laptop.
+     * Any https URL from an allowed image host works (next.config.ts):
+     * Unsplash, Cloudinary. Wide (4:3) photos crop best.
+     */
+    photo?: ShowcasePhoto;
     /** Background colour theme for the slide (see SHOWCASE_THEMES). */
     theme: ShowcaseTheme;
     /** Public URL of the live product; adds a "Visit live site" button. */
@@ -72,6 +88,11 @@ export const PROJECTS: Project[] = [
             order: 1,
             headline: 'Take Smart — digitizing a modern grocery supply chain',
             theme: 'mint',
+            photo: {
+                src: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=80&auto=format&fit=crop',
+                alt: 'Fresh fruit and vegetables stacked on supermarket shelves',
+                caption: 'Grocery supply, tracked end to end',
+            },
         },
     },
     {
@@ -93,6 +114,11 @@ export const PROJECTS: Project[] = [
             order: 3,
             headline: 'Hridika Jewels — a luxury jewellery brand, made digital',
             theme: 'blush',
+            photo: {
+                src: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=900&q=80&auto=format&fit=crop',
+                alt: 'Fine jewellery displayed on a soft background',
+                caption: 'Luxury collections, sold online',
+            },
         },
     },
     {
@@ -114,6 +140,11 @@ export const PROJECTS: Project[] = [
             order: 2,
             headline: 'Shynr — a modern hiring & consultancy experience',
             theme: 'sky',
+            photo: {
+                src: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=900&q=80&auto=format&fit=crop',
+                alt: 'Smiling professional in a modern office',
+                caption: 'Candidates and employers, matched',
+            },
         },
     },
     {
@@ -135,6 +166,11 @@ export const PROJECTS: Project[] = [
             order: 4,
             headline: 'Kanpur Architect — a high-end portfolio for architecture',
             theme: 'sand',
+            photo: {
+                src: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=80&auto=format&fit=crop',
+                alt: 'Architectural drawings and plans on a desk',
+                caption: 'Plans to portfolio',
+            },
         },
     }
 ];
