@@ -1,12 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { CinematicIntro } from './hero/cinematic-intro';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { HeroContent } from './hero/hero-content';
 import { TechnologyComposition } from './hero/technology-composition';
 import { BackgroundEffects } from './hero/background-effects';
 import { HERO_CONFIG } from './hero/hero-config';
-import { useIntroStatus } from './hero/use-intro-status';
 import { paletteVars } from './hero/palette';
 import styles from './hero/hero.module.css';
 
@@ -14,14 +12,12 @@ import styles from './hero/hero.module.css';
  * Homepage hero.
  *
  * HeroSection
- * ├── CinematicIntro        dimensional wordmark reveal (once per session)
  * ├── BackgroundEffects     aurora, floor glow, grid, rising particles
  * ├── HeroContent           badge, headline, description, CTAs
  * └── TechnologyComposition 3D cards, chips, data links, orbit rings
  *
  * Animation concerns are split as follows:
- *   intro timeline / completion → CinematicIntro + use-intro-status
- *   hero entrance               → data-revealed + CSS
+ *   hero entrance               → data-revealed + CSS (plays on first paint)
  *   continuous ambient & cards  → CSS loops (hero.module.css, mockups.module.css)
  *   pointer interaction         → TechnologyComposition (CSS variables, no re-renders)
  *   off-screen pausing          → IntersectionObserver below (data-inview)
@@ -30,9 +26,6 @@ import styles from './hero/hero.module.css';
  * All tunable values live in ./hero/hero-config.ts.
  */
 export function HeroSection() {
-    const status = useIntroStatus();
-    const [introExiting, setIntroExiting] = useState(false);
-    const handleExitStart = useCallback(() => setIntroExiting(true), []);
     const sectionRef = useRef<HTMLElement>(null);
 
     // Pause all hero loops while it is scrolled out of view. Writes the
@@ -48,14 +41,15 @@ export function HeroSection() {
         return () => observer.disconnect();
     }, []);
 
-    const revealed = status === 'skip' || introExiting;
     const { motionScale } = HERO_CONFIG.composition;
 
     return (
         <section
             ref={sectionRef}
             className={styles.section}
-            data-revealed={revealed ? 'true' : 'false'}
+            // Revealed from the server render, so the entrance animation
+            // starts on first paint without waiting for JavaScript.
+            data-revealed="true"
             style={
                 {
                     ...paletteVars(),
@@ -67,13 +61,6 @@ export function HeroSection() {
             }
             aria-label="Introduction"
         >
-            <CinematicIntro status={status} onExitStart={handleExitStart} />
-
-            {/* Without JavaScript: hero fully visible. */}
-            <noscript>
-                <style>{`[data-rs-reveal],[data-rs-card]{opacity:1!important}`}</style>
-            </noscript>
-
             <BackgroundEffects />
             <HeroContent />
 
