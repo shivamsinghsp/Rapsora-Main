@@ -1,5 +1,4 @@
-import { ContactHero } from '@/components/sections/contact/contact-hero';
-import { ContactFormSection } from '@/components/sections/contact-form-section';
+import { ContactGlobeSection } from '@/components/sections/contact/contact-globe-section';
 import { StudioInfo } from '@/components/sections/contact/studio-info';
 import { FaqAccordion } from '@/components/sections/contact/faq-accordion';
 
@@ -10,17 +9,14 @@ export const metadata = {
 
 export default function ContactPage() {
     return (
-        <main className="min-h-screen pt-[120px] bg-background text-foreground overflow-hidden">
-            {/* 1. Nice to meet ya Hero */}
-            <ContactHero />
+        <main className="min-h-screen bg-background text-foreground overflow-hidden">
+            {/* 1. Contact hero, channels, globe + message form */}
+            <ContactGlobeSection />
 
-            {/* 2. Contact Form */}
-            <ContactFormSection />
-
-            {/* 3. Physical Studio Presence / Trust Builder */}
+            {/* 2. Physical Studio Presence / Trust Builder */}
             <StudioInfo />
 
-            {/* 4. Anticipatory FAQs */}
+            {/* 3. Anticipatory FAQs */}
             <FaqAccordion />
         </main>
     );
