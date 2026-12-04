@@ -17,7 +17,7 @@ export async function GET(
         }
 
         return NextResponse.json({ blog });
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: 'Failed to fetch blog' }, { status: 500 });
     }
 }
@@ -58,7 +58,7 @@ export async function PUT(
         }
 
         return NextResponse.json({ blog });
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: 'Failed to update blog' }, { status: 500 });
     }
 }
@@ -78,7 +78,7 @@ export async function DELETE(
         }
 
         return NextResponse.json({ message: 'Blog deleted successfully' });
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: 'Failed to delete blog' }, { status: 500 });
     }
 }

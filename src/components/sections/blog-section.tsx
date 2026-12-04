@@ -1,26 +1,16 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
-import Image from 'next/image';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Magnetic } from '@/components/shared/magnetic';
 import { GooeyCTA } from '@/components/shared/gooey-cta';
-import { cn } from '@/lib/utils';
 import { BLOG_POSTS } from '@/data/blogs';
 import Link from 'next/link';
 
 
 export function BlogSection() {
-    const sectionRef = useRef<HTMLElement>(null);
     const scrollContainerRef = useRef<HTMLDivElement>(null);
-    
-    // Smooth entrance animation
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ["start end", "end start"]
-    });
-    const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
 
     const scroll = (direction: 'left' | 'right') => {
         if (!scrollContainerRef.current) return;
@@ -34,9 +24,8 @@ export function BlogSection() {
     };
 
     return (
-        <section 
-            ref={sectionRef}
-            className="relative w-full bg-background pt-12 pb-20 lg:pt-16 lg:pb-32 overflow-hidden z-20"
+        <section
+            className="relative w-full bg-background pt-12 pb-20 lg:pt-16 lg:pb-32 overflow-x-clip z-20"
         >
             <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 lg:px-24 flex flex-col xl:flex-row gap-16 lg:gap-24 relative">
                 

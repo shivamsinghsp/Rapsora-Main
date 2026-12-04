@@ -2,13 +2,14 @@
 
 import * as React from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Sparkles } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import type { MarketingProcessStep } from '@/data/marketing-services';
 import { cn } from '@/lib/utils';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 interface MarketingProcessProps {
+  id?: string;
   steps: MarketingProcessStep[];
   title?: string;
   titleHighlight?: string;
@@ -17,6 +18,7 @@ interface MarketingProcessProps {
 }
 
 export function MarketingProcess({
+  id,
   steps,
   title = 'Predictable execution.',
   titleHighlight = 'Compounding results.',
@@ -24,7 +26,7 @@ export function MarketingProcess({
   className,
 }: MarketingProcessProps) {
   return (
-    <section className={cn('py-20 lg:py-32 bg-secondary/20 border-y border-border/60 relative', className)}>
+    <section id={id} className={cn('py-20 lg:py-32 bg-secondary/20 border-y border-border/60 relative', className)}>
       <div className="container mx-auto px-6 max-w-[1400px]">
         {/* Header */}
         <div className="max-w-3xl mb-14 lg:mb-20">

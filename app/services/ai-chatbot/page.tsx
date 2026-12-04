@@ -1,26 +1,17 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
 import {
-  Zap,
   Workflow,
   Globe,
   ShieldCheck,
-  Terminal,
   Radio,
-  Bot,
-  Sparkles,
-  PhoneCall,
-  Lock,
 } from 'lucide-react';
 import { PanoramicSpreadHero } from '@/components/ui/panoramic-spread-hero';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
 import { CtaSection } from '@/components/sections/cta-section';
 import { ContactFormSection } from '@/components/sections/contact-form-section';
 import { DEVELOP_SERVICES } from '@/data/develop-services';
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SERVICE = DEVELOP_SERVICES['ai-chatbot'];
 
@@ -136,7 +127,7 @@ export default function AiChatbotPage() {
   const activeSnippet = CODE_TABS.find((t) => t.id === activeTab) || CODE_TABS[0];
 
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. 3D PANORAMIC SPREAD HERO ── */}
       <PanoramicSpreadHero
         serviceId="ai-chatbot"
@@ -200,7 +191,7 @@ export default function AiChatbotPage() {
                   <div>
                     <div className="flex items-center justify-between mb-6">
                       <span className="font-mono text-sm font-bold text-primary">
-                        {pillar.number} // {pillar.tag}
+                        {pillar.number} {'//'} {pillar.tag}
                       </span>
                       <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                         <IconComp className="w-6 h-6" />
@@ -262,31 +253,28 @@ export default function AiChatbotPage() {
                 <div className="flex items-center gap-1.5 bg-neutral-950/80 p-1 rounded-lg border border-white/5">
                   <button
                     onClick={() => setActiveTab('audio')}
-                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${
-                      activeTab === 'audio'
-                        ? 'bg-primary text-primary-foreground font-bold'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
+                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${activeTab === 'audio'
+                      ? 'bg-primary text-primary-foreground font-bold'
+                      : 'text-neutral-400 hover:text-white'
+                      }`}
                   >
                     WebRTC Stream
                   </button>
                   <button
                     onClick={() => setActiveTab('tools')}
-                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${
-                      activeTab === 'tools'
-                        ? 'bg-primary text-primary-foreground font-bold'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
+                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${activeTab === 'tools'
+                      ? 'bg-primary text-primary-foreground font-bold'
+                      : 'text-neutral-400 hover:text-white'
+                      }`}
                   >
                     Tool Dispatcher
                   </button>
                   <button
                     onClick={() => setActiveTab('guardrails')}
-                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${
-                      activeTab === 'guardrails'
-                        ? 'bg-primary text-primary-foreground font-bold'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
+                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${activeTab === 'guardrails'
+                      ? 'bg-primary text-primary-foreground font-bold'
+                      : 'text-neutral-400 hover:text-white'
+                      }`}
                   >
                     PII Guardrails
                   </button>

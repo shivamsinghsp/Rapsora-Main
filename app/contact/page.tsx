@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function ContactPage() {
     return (
-        <main className="min-h-screen bg-background text-foreground overflow-hidden">
+        <main className="min-h-screen bg-background text-foreground overflow-x-clip">
             {/* 1. Contact hero, channels, globe + message form */}
             <ContactGlobeSection />
 

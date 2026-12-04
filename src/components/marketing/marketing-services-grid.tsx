@@ -4,8 +4,8 @@ import * as React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, TrendingUp, Sparkles, CheckCircle2 } from 'lucide-react';
-import { MARKETING_SERVICES, type MarketingServiceConfig } from '@/data/marketing-services';
+import { ArrowUpRight, TrendingUp, CheckCircle2 } from 'lucide-react';
+import { MARKETING_SERVICES } from '@/data/marketing-services';
 import { cn } from '@/lib/utils';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -64,7 +64,7 @@ export function MarketingServicesGrid({
                 {/* Top Floating Badge */}
                 <div className="absolute top-4 left-4 flex items-center gap-2">
                   <span className="font-mono text-xs font-black tracking-widest px-3 py-1 rounded-full bg-background/90 backdrop-blur-md border border-border/80 text-primary">
-                    {service.number} // {service.id.toUpperCase()}
+                    {service.number} {'//'} {service.id.toUpperCase()}
                   </span>
                 </div>
 

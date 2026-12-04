@@ -30,7 +30,7 @@ export function NewsletterCTA() {
                 setStatus('error');
                 setMsg(data.error || 'Something went wrong.');
             }
-        } catch (error) {
+        } catch {
             setStatus('error');
             setMsg('Failed to connect to server.');
         }

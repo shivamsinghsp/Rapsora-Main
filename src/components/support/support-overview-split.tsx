@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import type { SupportServiceConfig } from '@/data/support-services';
 import { cn } from '@/lib/utils';

@@ -10,7 +10,6 @@ import {
   Compass,
   Layers,
   Palette,
-  Sparkles,
   Zap,
 } from 'lucide-react';
 import { ArcGalleryHero } from '@/components/ui/arc-gallery-hero-component';
@@ -133,7 +132,7 @@ const DESIGN_COMMITMENTS = [
 
 export default function DesignOverviewPage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. ARC GALLERY HERO SECTION ── */}
       <ArcGalleryHero
         images={DESIGN_GALLERY_IMAGES}

@@ -38,7 +38,7 @@ export function SupportHero({ service, visualSlot }: SupportHeroProps) {
           <div className="lg:col-span-7 flex flex-col items-start">
             <div className="flex items-center gap-3 mb-6">
               <span className="text-xs font-mono font-bold text-primary tracking-widest uppercase">
-                {service.number} // SUPPORT CAPABILITY
+                {service.number} {'//'} SUPPORT CAPABILITY
               </span>
             </div>
 

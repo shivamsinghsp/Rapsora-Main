@@ -313,7 +313,7 @@ export function Header() {
                         <div className="flex flex-1 items-center justify-end gap-3">
                             {/* CTA — desktop */}
                             <div className="hidden lg:block lg:scale-[0.85] origin-right ml-2">
-                                <GooeyCTA className="pt-1" />
+                                <GooeyCTA />
                             </div>
 
                             {/* Hamburger — mobile — World Class Animated Toggle */}

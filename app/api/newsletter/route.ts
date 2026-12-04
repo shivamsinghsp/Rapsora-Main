@@ -2,12 +2,12 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import Subscriber from '@/models/Subscriber';
 
-export async function GET(req: Request) {
+export async function GET() {
     try {
         await dbConnect();
         const subscribers = await Subscriber.find({}).sort({ subscribedAt: -1 });
         return NextResponse.json({ success: true, count: subscribers.length, data: subscribers });
-    } catch (error) {
+    } catch {
         return NextResponse.json({ success: false, error: 'Failed to fetch subscribers' }, { status: 500 });
     }
 }

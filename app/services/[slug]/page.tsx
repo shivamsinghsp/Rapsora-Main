@@ -26,7 +26,6 @@ import { ContactFormSection } from '@/components/sections/contact-form-section';
 import {
   DEVELOP_SERVICES,
   getDevelopService,
-  type DevelopServiceConfig,
 } from '@/data/develop-services';
 
 interface ServicePageProps {
@@ -99,7 +98,7 @@ export default async function DynamicDevelopServicePage({ params }: ServicePageP
   }
 
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. BUTTERY SMOOTH 3D PANORAMIC SPREAD HERO ── */}
       <PanoramicSpreadHero
         serviceId={service.id}
@@ -165,7 +164,7 @@ export default async function DynamicDevelopServicePage({ params }: ServicePageP
                   <div>
                     <div className="flex items-center justify-between mb-6">
                       <span className="font-mono text-sm font-bold text-primary">
-                        {pillar.number} // {pillar.tag}
+                        {pillar.number} {'//'} {pillar.tag}
                       </span>
                       <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                         <IconComp className="w-6 h-6" />

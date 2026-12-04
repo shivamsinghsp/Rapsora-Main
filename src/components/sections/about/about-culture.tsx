@@ -1,42 +1,41 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Quote, Plus } from 'lucide-react';
+import { Quote } from 'lucide-react';
 import { GooeyCTA } from '@/components/shared/gooey-cta';
-import { Magnetic } from '@/components/shared/magnetic';
 
 export function AboutCulture() {
     return (
         <section id="our-culture" className="relative w-full pt-0 pb-24 lg:pb-40 bg-background overflow-hidden">
             <div className="container mx-auto px-6 lg:px-12">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-                    
+
                     {/* Left: The Visual with Notch */}
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, x: -30 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
                         className="relative group"
                     >
                         <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] shadow-2xl transition-all duration-700 group-hover:shadow-[0_40px_100px_rgba(144,97,249,0.15)]">
-                            <img 
-                                src="/rapsora_culture_vibrant.png" 
+                            <img
+                                src="/rapsora_culture_vibrant.png"
                                 alt="RapSora Culture"
                                 className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-105"
                             />
-                            
+
                             {/* The Notch (Bottom Right Cutout) */}
-                            <div 
+                            <div
                                 className="absolute bottom-[-1px] right-[-1px] w-32 h-32 lg:w-48 lg:h-48 bg-background"
                                 style={{
                                     clipPath: 'polygon(100% 0, 100% 100%, 0 100%, 0 40%, 40% 40%, 40% 0)',
                                     borderRadius: '32px 0 0 0'
                                 }}
                             />
-                            
+
                             {/* Eye Badge inside Notch area */}
                             <div className="absolute bottom-6 right-6 lg:bottom-12 lg:right-12 z-20">
-                                <motion.div 
+                                <motion.div
                                     animate={{ rotate: 360 }}
                                     transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                                     className="relative w-20 h-20 lg:w-28 lg:h-28 rounded-full border border-primary/20 flex items-center justify-center bg-background/80 backdrop-blur-md"
@@ -85,7 +84,7 @@ export function AboutCulture() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                             className="text-lg text-muted-foreground leading-relaxed mb-12 max-w-lg"
                         >
-                            We've engineered a high-vibrancy workspace where peak performance is the baseline. We produce addictive work for global brands, driven by an obsessive lab culture that celebrates both clinical precision and human expression.
+                            We&apos;ve engineered a high-vibrancy workspace where peak performance is the baseline. We produce addictive work for global brands, driven by an obsessive lab culture that celebrates both clinical precision and human expression.
                         </motion.p>
 
                         {/* Vision/Quote Box */}
@@ -96,12 +95,12 @@ export function AboutCulture() {
                         >
                             <Quote className="w-8 h-8 text-primary opacity-40" />
                             <p className="text-xl lg:text-2xl font-medium text-foreground leading-snug tracking-tight">
-                                My vision has always been to engineer results that don't just solve problems, but dictate behavior. That's the Rapsora DNA.
+                                My vision has always been to engineer results that don&apos;t just solve problems, but dictate behavior. That&apos;s the Rapsora DNA.
                             </p>
-                            
+
                             <div className="flex items-center gap-4 mt-4">
                                 <div className="w-12 h-12 rounded-full overflow-hidden grayscale bg-primary/20">
-                                   <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Founder" />
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Founder" />
                                 </div>
                                 <div className="flex flex-col">
                                     <span className="text-sm font-bold text-foreground">Aashish</span>
@@ -112,7 +111,7 @@ export function AboutCulture() {
 
                         {/* Gooey CTA */}
                         <div className="flex gap-4">
-                            <GooeyCTA 
+                            <GooeyCTA
                                 text="Explore our Culture"
                                 href="/contact"
                                 pillColorClass="bg-black "

@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 import type { SupportFeatureItem } from '@/data/support-services';
 import { cn } from '@/lib/utils';
 

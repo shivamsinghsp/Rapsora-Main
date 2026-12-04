@@ -2,7 +2,6 @@ import mongoose from 'mongoose';
 import BlogPost from '../src/models/BlogPost';
 import User from '../src/models/User';
 import dotenv from 'dotenv';
-import path from 'path';
 
 dotenv.config({ path: '.env.local' });
 

@@ -1,43 +1,77 @@
 'use client';
 
 import { useRef } from 'react';
-import Link from 'next/link';
-import { motion, useInView } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
-import { Magnetic } from '@/components/shared/magnetic';
+import {
+    motion,
+    useReducedMotion,
+    useScroll,
+    useSpring,
+    useTransform,
+    type MotionValue,
+} from 'framer-motion';
 import { GooeyCTA } from '@/components/shared/gooey-cta';
-import { cn } from '@/lib/utils';
 
 /* ─────────────────────────────────────────────────────────────
-   REVEAL TEXT COMPONENT (Word-by-word animation)
+   REVEAL TEXT COMPONENT (Smooth scroll-driven word-by-word reveal)
 ───────────────────────────────────────────────────────────── */
-const ANIMATION_DURATION = 0.6;
-const STAGGER_DELAY = 0.035;
+const INITIAL_WORD_OPACITY = 0.22;
 
-function RevealText({ text, className }: { text: string; className?: string }) {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: "-15% 0px" });
-
-    const words = text.split(" ");
+function RevealWord({
+    word,
+    progress,
+    range,
+    reducedMotion,
+}: {
+    word: string;
+    progress: MotionValue<number>;
+    range: [number, number];
+    reducedMotion: boolean;
+}) {
+    const opacity = useTransform(progress, range, [INITIAL_WORD_OPACITY, 1]);
 
     return (
-        <span ref={ref} className={className} style={{ display: 'inline-flex', flexWrap: 'wrap' }}>
-            {words.map((word, i) => (
-                <span key={i} className="overflow-hidden inline-flex mr-[0.25em] pb-1">
-                    <motion.span
-                        initial={{ y: "110%", rotate: 2 }}
-                        animate={isInView ? { y: 0, rotate: 0 } : { y: "110%", rotate: 2 }}
-                        transition={{
-                            duration: ANIMATION_DURATION,
-                            ease: [0.22, 1, 0.36, 1], // Custom cubic bezier
-                            delay: i * STAGGER_DELAY,
-                        }}
-                    >
-                        {word}
-                    </motion.span>
-                </span>
-            ))}
+        <span className="inline-flex mr-[0.25em] pb-1">
+            <motion.span style={{ opacity: reducedMotion ? 1 : opacity }}>
+                {word}
+            </motion.span>
         </span>
+    );
+}
+
+function RevealText({ text, className }: { text: string; className?: string }) {
+    const ref = useRef<HTMLParagraphElement>(null);
+    const shouldReduceMotion = useReducedMotion() ?? false;
+
+    const { scrollYProgress } = useScroll({
+        target: ref,
+        offset: ['start 0.85', 'end 0.4'],
+    });
+
+    const smoothProgress = useSpring(scrollYProgress, {
+        stiffness: 120,
+        damping: 24,
+        restDelta: 0.001,
+    });
+
+    const words = text.split(' ');
+    const count = words.length;
+
+    return (
+        <p ref={ref} className={className} style={{ display: 'flex', flexWrap: 'wrap' }}>
+            {words.map((word, i) => {
+                const start = (i / count) * 0.78;
+                const end = Math.min(1, start + 0.22);
+                return (
+                    <RevealWord
+                        key={`${word}-${i}`}
+                        word={word}
+                        progress={smoothProgress}
+                        range={[start, end]}
+                        reducedMotion={shouldReduceMotion}
+                    />
+                );
+            })}
+        </p>
     );
 }
 
@@ -97,8 +131,6 @@ function LogoMarquee() {
    MAIN ABOUT SECTION
 ───────────────────────────────────────────────────────────── */
 export function AboutSection() {
-    const ANIMATED_UNDERLINE = "relative inline-block after:absolute after:-bottom-[2px] after:left-0 after:w-full after:h-[1.5px] after:bg-current after:origin-bottom-right after:scale-x-0 hover:after:scale-x-100 hover:after:origin-bottom-left after:transition-transform after:duration-300 after:ease-out";
-
     return (
         <section className="relative w-full bg-background pt-8 pb-4 lg:pt-16 lg:pb-8 z-10">
             <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 lg:px-24">

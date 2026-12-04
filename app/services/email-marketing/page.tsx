@@ -1,17 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
 import {
-  Mail,
   GitBranch,
   ShieldCheck,
-  Zap,
-  Users,
-  Clock,
-  Sparkles,
-  CheckCircle2,
-  RefreshCw,
 } from 'lucide-react';
 import { ServiceDetailHero } from '@/components/marketing/service-detail-hero';
 import { ServiceCapabilitiesSection } from '@/components/marketing/service-capabilities-section';
@@ -57,7 +49,7 @@ const AUTOMATION_FLOWS = [
 
 export default function EmailMarketingPage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. EMAIL MARKETING HERO WITH METRICS ── */}
       <ServiceDetailHero service={SERVICE} />
 

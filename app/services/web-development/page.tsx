@@ -5,16 +5,8 @@ import { motion } from 'framer-motion';
 import {
   Code2,
   Cpu,
-  Layers,
   Database,
-  ShieldCheck,
-  Zap,
-  Globe,
-  Terminal,
   Server,
-  Workflow,
-  ArrowRight,
-  CheckCircle2,
 } from 'lucide-react';
 import { PanoramicSpreadHero } from '@/components/ui/panoramic-spread-hero';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
@@ -92,7 +84,7 @@ export default function WebDevelopmentPage() {
   const [activeCodeTab, setActiveCodeTab] = React.useState<'component' | 'api' | 'schema'>('component');
 
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. PANORAMIC SPREAD HERO (WEB DEVELOPMENT THEME) ── */}
       <PanoramicSpreadHero
         eyebrow="WEB DEVELOPMENT"
@@ -186,7 +178,7 @@ export default function WebDevelopmentPage() {
                 <div>
                   <div className="flex items-center justify-between mb-8">
                     <span className="font-mono text-sm font-bold text-primary">
-                      {pillar.number} // {pillar.tag}
+                      {pillar.number} {'//'} {pillar.tag}
                     </span>
                     <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                       <pillar.icon className="w-6 h-6" />
@@ -248,31 +240,28 @@ export default function WebDevelopmentPage() {
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => setActiveCodeTab('component')}
-                    className={`px-3 py-1 rounded text-xs font-mono transition-colors ${
-                      activeCodeTab === 'component'
-                        ? 'bg-primary/20 text-primary font-bold'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
+                    className={`px-3 py-1 rounded text-xs font-mono transition-colors ${activeCodeTab === 'component'
+                      ? 'bg-primary/20 text-primary font-bold'
+                      : 'text-neutral-400 hover:text-white'
+                      }`}
                   >
                     page.tsx
                   </button>
                   <button
                     onClick={() => setActiveCodeTab('api')}
-                    className={`px-3 py-1 rounded text-xs font-mono transition-colors ${
-                      activeCodeTab === 'api'
-                        ? 'bg-primary/20 text-primary font-bold'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
+                    className={`px-3 py-1 rounded text-xs font-mono transition-colors ${activeCodeTab === 'api'
+                      ? 'bg-primary/20 text-primary font-bold'
+                      : 'text-neutral-400 hover:text-white'
+                      }`}
                   >
                     api/stream.ts
                   </button>
                   <button
                     onClick={() => setActiveCodeTab('schema')}
-                    className={`px-3 py-1 rounded text-xs font-mono transition-colors ${
-                      activeCodeTab === 'schema'
-                        ? 'bg-primary/20 text-primary font-bold'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
+                    className={`px-3 py-1 rounded text-xs font-mono transition-colors ${activeCodeTab === 'schema'
+                      ? 'bg-primary/20 text-primary font-bold'
+                      : 'text-neutral-400 hover:text-white'
+                      }`}
                   >
                     schema.prisma
                   </button>
@@ -284,7 +273,7 @@ export default function WebDevelopmentPage() {
                 {activeCodeTab === 'component' && (
                   <pre className="text-neutral-200">
                     <code>
-{`// Server Component with Streaming SSR & Suspense
+                      {`// Server Component with Streaming SSR & Suspense
 import { Suspense } from 'react';
 import { PanoramicSpreadHero } from '@/components/ui/panoramic-spread-hero';
 import { MetricsStream } from '@/components/metrics-stream';
@@ -312,7 +301,7 @@ export default async function WebDevelopmentPage() {
                 {activeCodeTab === 'api' && (
                   <pre className="text-neutral-200">
                     <code>
-{`// Edge Runtime API Handler with Sub-50ms Response
+                      {`// Edge Runtime API Handler with Sub-50ms Response
 export const runtime = 'edge';
 
 export async function GET(req: Request) {
@@ -338,7 +327,7 @@ export async function GET(req: Request) {
                 {activeCodeTab === 'schema' && (
                   <pre className="text-neutral-200">
                     <code>
-{`// Prisma Schema — Relational Core & Strict Typing
+                      {`// Prisma Schema — Relational Core & Strict Typing
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")

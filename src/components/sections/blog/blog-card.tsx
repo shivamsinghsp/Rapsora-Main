@@ -3,10 +3,15 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { extractInitials } from '@/lib/utils';
-import { IBlogPost } from '@/models/BlogPost';
+import type { IBlogPost } from '@/models/BlogPost';
+
+type BlogCardPost = Partial<Omit<IBlogPost, '_id' | 'publishedAt'>> & {
+    _id?: string | IBlogPost['_id'];
+    publishedAt?: string | Date;
+};
 
 interface BlogCardProps {
-    post: Partial<IBlogPost>; // Accepting partial so frontend can work with raw generic objects
+    post: BlogCardPost; // Accepts both Mongoose and static blog objects
     idx: number;
 }
 

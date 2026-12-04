@@ -44,7 +44,6 @@ export interface PanoramicSpreadHeroProps {
 interface AnimatedCardProps {
   card: PanoramicCardItem;
   index: number;
-  totalCards: number;
   tilt: { x: number; y: number };
   hoveredIndex: number | null;
   onHover: (idx: number | null) => void;
@@ -56,7 +55,6 @@ interface AnimatedCardProps {
 function PanoramicCard({
   card,
   index,
-  totalCards,
   tilt,
   hoveredIndex,
   onHover,
@@ -89,7 +87,6 @@ function PanoramicCard({
     // Mobile cards are sleeker/narrower, so spacing is tuned for phone aspect ratio
     const step = isMobileApp ? 6.2 : 6.8;
     const baseOuter = isMobileApp ? -42 : -44;
-    const innerEdge = isMobileApp ? -24 : -23.5;
 
     baseSpreadX = baseOuter + wingIndex * step;
     collapsedSpreadX = -25 + wingIndex * 1.0;
@@ -455,7 +452,6 @@ export function PanoramicSpreadHero({
             key={card.id}
             card={card}
             index={idx}
-            totalCards={resolvedCards.length}
             tilt={tilt}
             hoveredIndex={hoveredIndex}
             onHover={setHoveredIndex}

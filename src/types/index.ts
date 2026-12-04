@@ -53,6 +53,31 @@ export interface Project {
     }[];
 }
 
+export interface WorkItem {
+    _id: string;
+    title: string;
+    subtitle: string;
+    category: string;
+    categories?: string[];
+    description: string;
+    image: string;
+    video?: string;
+    link: string;
+    color: string;
+    year: string;
+    client: string;
+    tags: string[];
+    metric?: string;
+    metricLabel?: string;
+    isFeatured?: boolean;
+    testimonial?: {
+        quote: string;
+        author: string;
+        role: string;
+        company?: string;
+    };
+}
+
 // ─── Testimonials ───────────────────────────────────────────
 
 export interface Testimonial {

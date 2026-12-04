@@ -11,13 +11,13 @@ import { HostingSecurityHeroVisual } from '@/components/support/support-visuals'
 import { CtaSection } from '@/components/sections/cta-section';
 import { ContactFormSection } from '@/components/sections/contact-form-section';
 import { SUPPORT_SERVICES } from '@/data/support-services';
-import { ShieldCheck, Cloud, Zap, Lock } from 'lucide-react';
+import { Cloud, Zap, Lock } from 'lucide-react';
 
 const SERVICE = SUPPORT_SERVICES['hosting-security'];
 
 export default function HostingSecurityPage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. EDITORIAL HERO WITH CLOUD DEFENSE CONSOLE ── */}
       <SupportHero
         service={SERVICE}

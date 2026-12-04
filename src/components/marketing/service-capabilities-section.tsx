@@ -20,10 +20,8 @@ import {
   Users,
   Mail,
   CheckCircle2,
-  ArrowRight,
 } from 'lucide-react';
 import type { MarketingServiceConfig } from '@/data/marketing-services';
-import { cn } from '@/lib/utils';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -106,7 +104,7 @@ export function ServiceCapabilitiesSection({ service }: ServiceCapabilitiesSecti
                   <div>
                     <div className="flex items-center justify-between mb-6">
                       <span className="font-mono text-sm font-bold text-primary">
-                        {pillar.number} // {pillar.tag}
+                        {pillar.number} {'//'} {pillar.tag}
                       </span>
                       <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                         <IconComp className="w-6 h-6" />

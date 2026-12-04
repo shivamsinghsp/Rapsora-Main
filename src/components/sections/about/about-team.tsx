@@ -2,7 +2,8 @@
 
 import { motion, useAnimation } from 'framer-motion';
 import { Linkedin, Plus } from 'lucide-react';
-import { GooeyCTA } from '@/components/shared/gooey-cta';
+import Link from 'next/link';
+import { siteConfig } from '@/constants/site';
 import { useState, useEffect } from 'react';
 
 const TEAM = [
@@ -118,12 +119,22 @@ export function AboutTeam() {
 
                             {/* Floating Social Icons (Visible & Brand-Aligned) */}
                             <div className="absolute top-6 right-6 flex flex-col gap-3 z-10">
-                                <button className="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-[#9061F9] flex items-center justify-center text-white hover:scale-110 transition-all pointer-events-auto shadow-xl">
+                                <a
+                                    href={siteConfig.socials.linkedin}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${member.name} on LinkedIn`}
+                                    className="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-[#9061F9] flex items-center justify-center text-white hover:scale-110 transition-all pointer-events-auto shadow-xl"
+                                >
                                     <Linkedin className="w-4.5 h-4.5" />
-                                </button>
-                                <button className="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-[#9061F9] flex items-center justify-center text-white hover:scale-110 transition-all pointer-events-auto shadow-xl">
+                                </a>
+                                <Link
+                                    href="/contact"
+                                    aria-label={`Connect with ${member.name}`}
+                                    className="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-[#9061F9] flex items-center justify-center text-white hover:scale-110 transition-all pointer-events-auto shadow-xl"
+                                >
                                     <Plus className="w-4.5 h-4.5" />
-                                </button>
+                                </Link>
                             </div>
 
                             {/* Name & Role Label (The Smaller Blob) */}

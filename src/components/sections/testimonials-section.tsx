@@ -1,10 +1,10 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Play, Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion, useInView } from 'framer-motion';
+import { ArrowUpRight, Play, Star, Quote } from 'lucide-react';
 import { Magnetic } from '@/components/shared/magnetic';
 import { GooeyCTA } from '@/components/shared/gooey-cta';
 

@@ -61,14 +61,14 @@ export const DEVELOP_SERVICES: Record<string, DevelopServiceConfig> = {
   'web-development': {
     id: 'web-development',
     slug: 'web-development',
-    aliases: ['web development', 'web-development', 'webdev'],
+    aliases: ['web development', 'web-development', 'webdev', 'end-to-end-development'],
     number: '01',
     name: 'Web Development',
     eyebrow: 'WEB DEVELOPMENT',
     title: 'Building Digital Experiences.',
     titleHighlight: 'Engineered for Growth.',
     description:
-      'From intuitive user interfaces to powerful backend architectures, I build modern, responsive, and scalable web applications that turn ideas into functional digital experiences.',
+      'From intuitive user interfaces to powerful backend architectures, we build modern websites, SaaS platforms, startup MVPs, custom business portals, and WordPress solutions engineered for scalable growth.',
     primaryCTA: {
       text: 'Start your project',
       href: '/contact',
@@ -822,7 +822,7 @@ module "ecs_cluster" {
     title: 'High-Velocity Commerce.',
     titleHighlight: 'Engineered for Conversion.',
     description:
-      'From lightning-fast headless storefronts to robust ERP/OMS integrations and 24/7 store management, we architect, scale, and manage high-converting e-commerce ecosystems that maximize customer lifetime value.',
+      'From lightning-fast headless storefronts and custom WooCommerce/Shopify builds to robust ERP/OMS integrations and 24/7 store management, we architect, scale, and manage high-converting e-commerce ecosystems that maximize customer lifetime value.',
     primaryCTA: {
       text: 'Launch your store',
       href: '/contact',
@@ -910,7 +910,7 @@ module "ecs_cluster" {
         title: 'Next.js 16 & Headless Commerce Core',
         iconName: 'ShoppingCart',
         desc: 'Decoupled frontend storefronts powered by Next.js 16 Server Components, Turbopack, and distributed edge caching. Blazing sub-second Core Web Vitals eliminate bounce rates and guarantee instant search indexing across millions of SKUs.',
-        specs: ['Next.js 16 Turbopack', 'Shopify / Medusa API', 'Sub-800ms Edge TTFB', 'Streaming SSR'],
+        specs: ['Next.js 16 Turbopack', 'Shopify / WooCommerce / Medusa', 'Sub-800ms Edge TTFB', 'Streaming SSR'],
       },
       {
         number: '02',

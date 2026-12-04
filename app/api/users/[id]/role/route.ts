@@ -32,7 +32,7 @@ export async function PUT(
         await user.save();
 
         return NextResponse.json({ user: { _id: user._id, name: user.name, email: user.email, role: user.role } });
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: 'Failed to update user role' }, { status: 500 });
     }
 }

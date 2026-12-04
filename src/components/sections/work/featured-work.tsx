@@ -1,10 +1,10 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
+import type { WorkItem } from '@/types';
 
-export function FeaturedWork({ work }: { work: any }) {
+export function FeaturedWork({ work }: { work: WorkItem }) {
     if (!work) return null;
 
     return (
@@ -52,7 +52,7 @@ export function FeaturedWork({ work }: { work: any }) {
                     {/* Testimonial Quote */}
                     {work.testimonial?.quote ? (
                         <div className="my-auto lg:text-right flex flex-col items-start lg:items-end w-full lg:mt-32">
-                            <span className="text-4xl text-foreground/20 leading-none block mb-4 font-heading">"</span>
+                            <span className="text-4xl text-foreground/20 leading-none block mb-4 font-heading">&ldquo;</span>
                             <blockquote className="text-[20px] lg:text-[24px] xl:text-[28px] leading-[1.3] font-medium text-foreground tracking-tight mb-8 max-w-lg lg:ml-auto text-left lg:text-right">
                                 {work.testimonial.quote}
                             </blockquote>

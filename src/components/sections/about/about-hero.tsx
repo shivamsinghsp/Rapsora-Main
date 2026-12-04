@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
-import { Sparkles, Globe, Heart } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { GooeyCTA } from '@/components/shared/gooey-cta';
 import { Magnetic } from '@/components/shared/magnetic';
 
@@ -81,7 +81,7 @@ export function AboutHero() {
                         transition={{ duration: 0.8, delay: 0.2 }}
                         className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
                     >
-                        We're a team of world-class hook psychologists, designers, and growth experts obsessed with turning your brand into a revenue machine.
+                        We&apos;re a team of world-class hook psychologists, designers, and growth experts obsessed with turning your brand into a revenue machine.
                     </motion.p>
                 </div>
 
@@ -146,7 +146,7 @@ export function AboutHero() {
                     <path id="circlePath" d="M 50, 50 m -40, 0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="transparent" />
                     <text className="text-[10px] uppercase tracking-[0.3em] font-medium">
                         <textPath xlinkHref="#circlePath">
-                            Rapsora Technologies • Pure Creative Energy 
+                            Rapsora Technologies • Pure Creative Energy
                         </textPath>
                     </text>
                 </svg>
