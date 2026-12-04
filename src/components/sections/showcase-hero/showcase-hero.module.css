@@ -1,0 +1,45 @@
+/* Autoplay progress inside the active dot. Its `animationend` advances the
+   slide, so the bar and the timing can never drift apart, and pausing the
+   animation pauses the carousel. */
+@keyframes progress {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.progress {
+    transform-origin: left center;
+    animation-name: progress;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+/* Diagonal light bands, as in the reference backdrop. */
+.bands {
+    background-image: repeating-linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0 90px,
+        rgba(255, 255, 255, 0.22) 90px 190px,
+        rgba(255, 255, 255, 0) 190px 320px
+    );
+    mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+}
+
+/* Faint data grid on the right half. */
+.grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 55% 60% at 72% 45%, #000 0%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .progress {
+        animation: none !important;
+        transform: scaleX(1);
+    }
+}
