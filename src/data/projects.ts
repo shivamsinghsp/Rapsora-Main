@@ -1,3 +1,38 @@
+import type { ShowcaseTheme } from './hero-showcase';
+
+/**
+ * PROJECTS — single source of truth for RapSora's case studies.
+ *
+ * Used by the homepage hero showcase, the "Our Work" rail, the work page
+ * and the featured-work sections.
+ *
+ * To feature a project in the homepage hero, give it a `showcase` block
+ * with `enabled: true`. Everything else in the hero is derived from the
+ * project, so adding or reordering a slide is a data-only change.
+ * Hero timing (autoplay, interval) and colour themes live in
+ * ./hero-showcase.ts.
+ */
+
+/** Optional homepage-hero settings for a project. */
+export interface ProjectShowcase {
+    /** Show this project as a slide in the homepage hero. */
+    enabled: boolean;
+    /** Slide position; lower numbers come first. */
+    order: number;
+    /** Card heading. Defaults to "<title> — <subtitle>". */
+    headline?: string;
+    /** Card text. Defaults to `description`. Keep it to ~3–5 lines. */
+    summary?: string;
+    /** Screenshot shown on the laptop (16:10, top of the page). Defaults to `image`. */
+    desktopImage?: string;
+    /** Optional mobile screenshot; adds a phone next to the laptop. */
+    mobileImage?: string;
+    /** Background colour theme for the slide (see SHOWCASE_THEMES). */
+    theme: ShowcaseTheme;
+    /** Public URL of the live product; adds a "Visit live site" button. */
+    liveUrl?: string;
+}
+
 export interface Project {
     id: string;
     title: string;
@@ -13,6 +48,8 @@ export interface Project {
     tags: string[];
     metric?: string;
     metricLabel?: string;
+    /** Homepage hero slide settings (omit to keep the project out of the hero). */
+    showcase?: ProjectShowcase;
 }
 
 export const PROJECTS: Project[] = [
@@ -29,7 +66,13 @@ export const PROJECTS: Project[] = [
         client: 'Take Smart',
         tags: ['Platform', 'Automation', 'Operations'],
         metric: '↑ 3x order efficiency',
-        metricLabel: 'Operational boost'
+        metricLabel: 'Operational boost',
+        showcase: {
+            enabled: true,
+            order: 1,
+            headline: 'Take Smart — digitizing a modern grocery supply chain',
+            theme: 'mint',
+        },
     },
     {
         id: 'hridika-jewellers',
@@ -44,7 +87,13 @@ export const PROJECTS: Project[] = [
         client: 'Hridika Jewels',
         tags: ['E-commerce', 'Branding', 'Luxury'],
         metric: '↑ 2x conversions',
-        metricLabel: 'Sales growth'
+        metricLabel: 'Sales growth',
+        showcase: {
+            enabled: true,
+            order: 3,
+            headline: 'Hridika Jewels — a luxury jewellery brand, made digital',
+            theme: 'blush',
+        },
     },
     {
         id: 'shynr-consultancy',
@@ -59,7 +108,13 @@ export const PROJECTS: Project[] = [
         client: 'Shynr',
         tags: ['Website', 'UI/UX', 'Automation'],
         metric: '↑ 180% applications',
-        metricLabel: 'Application rate'
+        metricLabel: 'Application rate',
+        showcase: {
+            enabled: true,
+            order: 2,
+            headline: 'Shynr — a modern hiring & consultancy experience',
+            theme: 'sky',
+        },
     },
     {
         id: 'kanpur-architect',
@@ -74,6 +129,12 @@ export const PROJECTS: Project[] = [
         client: 'Kanpur Architect',
         tags: ['Architecture', 'Website', 'UI/UX'],
         metric: '↑ 2.8x inquiries',
-        metricLabel: 'Project inquiries'
+        metricLabel: 'Project inquiries',
+        showcase: {
+            enabled: true,
+            order: 4,
+            headline: 'Kanpur Architect — a high-end portfolio for architecture',
+            theme: 'sand',
+        },
     }
 ];

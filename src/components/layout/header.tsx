@@ -186,7 +186,7 @@ function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
 export function Header() {
     const pathname = usePathname();
     // Routes whose top section is dark: header text starts white until scrolled.
-    const onDarkHero = pathname === '/' || pathname === '/contact';
+    const onDarkHero = pathname === '/contact';
     const { isScrolled, isHidden } = useScrollPosition(40, 0.6);
     const [mobileOpen, setMobileOpen] = useState(false);
     const closeMobile = useCallback(() => setMobileOpen(false), []);
