@@ -1,5 +1,5 @@
 /**
- * Central configuration for the homepage hero and its cinematic intro.
+ * Central configuration for the homepage hero.
  *
  * Every timing, depth, geometry and motion value that is likely to be tuned
  * lives here. Components pass these values to CSS as custom properties, so
@@ -8,8 +8,6 @@
  * Units used for the composition: "su" (stage units) = 1% of the stage width.
  *
  * Quick switches (see README.md in this folder for a full customisation guide):
- *   intro.enabled                false → no intro, the hero shows immediately
- *   intro.playOncePerSession     false → the intro plays on every full page load
  *   hero.badge                   null  → no badge above the headline
  *   hero.secondaryCta            null  → hide the secondary button
  *   ambient.enabled              false → no background glow / particles
@@ -76,7 +74,7 @@ export interface RotatingCard {
     /** Pastel surface tint of the window. */
     tint: PastelTint;
     float: FloatMotion;
-    /** Entrance order after the intro. */
+    /** Entrance order (cards appear one after another). */
     order: number;
 }
 
@@ -106,7 +104,7 @@ export interface FloatingChip {
 
 export const HERO_CONFIG = {
     /**
-     * Pastel palette for the hero and intro. It keeps the dark design and
+     * Pastel palette for the hero. It keeps the dark design and
      * replaces the strong brand violet with soft pastel tones *inside the hero
      * only* (the rest of the site keeps the regular brand tokens).
      * Set `enabled: false` to use the regular brand colours in the hero too.
@@ -126,50 +124,6 @@ export const HERO_CONFIG = {
             sky: '#c2e0ff',
             pink: '#ffcde6',
         },
-    },
-
-    intro: {
-        /** Master switch for the cinematic intro. */
-        enabled: true,
-        /** true: play once per browser session. false: play on every full page load. */
-        playOncePerSession: true,
-        /** sessionStorage key that marks the intro as played for this session. */
-        storageKey: 'rapsora:intro-played',
-        brandName: 'RapSora Technologies',
-        tagline: 'Digital solutions, engineered end to end',
-        rows: [
-            /** size: CSS font-size; depth: extrusion layers; tracking: gap between letters. */
-            { text: 'RAPSORA', size: 'clamp(3.4rem, 15vw, 11.5rem)', depth: 18, tracking: '0.01em' },
-            { text: 'TECHNOLOGIES', size: 'clamp(1.05rem, 4.3vw, 3.3rem)', depth: 9, tracking: '0.34em' },
-        ],
-        /** Extrusion distance between depth layers (em of the letter). */
-        extrusionStep: 0.017,
-        /** How far above its spot each letter starts falling (CSS length). */
-        fallHeight: '75vh',
-        /** Black screen before the first letter drops (ms). */
-        initialDelay: 300,
-        /** One letter's fall, impact and settle (ms). */
-        letterDuration: 820,
-        /** Delay between consecutive letters (ms) — letters fall one by one. */
-        letterStagger: 48,
-        /** Pause between the last letter landing and the light sweep (ms). */
-        sweepDelay: 60,
-        /** Light sweep across the finished wordmark (ms). */
-        sweepDuration: 650,
-        /** Hold on the finished wordmark before the transition (ms). */
-        hold: 380,
-        /** Transition into the hero (ms). */
-        exitDuration: 750,
-        /** Transition when the visitor skips (ms). */
-        skipExitDuration: 450,
-        /** Hard cap: the intro always ends by this time (ms). */
-        maxDuration: 6000,
-        /** Camera perspective (px). */
-        perspective: 1100,
-        /** Ambient particle count. */
-        particles: 28,
-        /** Light streak canvas settings (reuses CinematicStreaksCanvas). */
-        streaks: { count: 8, intensity: 0.8, speed: 1.2 },
     },
 
     hero: {
@@ -352,20 +306,3 @@ export const HERO_CONFIG = {
 } as const;
 
 export type HeroConfig = typeof HERO_CONFIG;
-
-const I = HERO_CONFIG.intro;
-const LETTER_COUNT = I.rows.reduce((n, r) => n + r.text.length, 0);
-
-/** Key moments of the intro timeline (ms), derived from the config. */
-export const INTRO_TIMELINE = {
-    lettersDone: I.initialDelay + (LETTER_COUNT - 1) * I.letterStagger + I.letterDuration,
-    get sweepStart() {
-        return this.lettersDone + I.sweepDelay;
-    },
-    get sweepEnd() {
-        return this.sweepStart + I.sweepDuration;
-    },
-    get exitStart() {
-        return this.sweepEnd + I.hold;
-    },
-};

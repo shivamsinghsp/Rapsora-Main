@@ -13,7 +13,7 @@ const order = (i: number) => ({ '--i': i }) as CSSProperties;
 export function HeroContent() {
     return (
         <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 pt-28 text-center sm:px-6 sm:pt-32 lg:pt-28">
-            {/* Optional intro badge (hero.badge: null hides it) */}
+            {/* Optional badge (hero.badge: null hides it) */}
             {HERO.badge && (
                 <span
                     className={`${styles.reveal} mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[12px] font-medium tracking-wide text-white/80 sm:mb-7 sm:text-[13px]`}

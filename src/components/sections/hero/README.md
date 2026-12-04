@@ -7,8 +7,6 @@ touch the components or CSS.
 
 | Setting | Effect |
 | --- | --- |
-| `intro.enabled: false` | No intro; the hero appears immediately. |
-| `intro.playOncePerSession: false` | Intro plays on every full page load (handy while designing). |
 | `ambient.enabled: false` | Removes the animated background (glows, grid, particles). |
 | `composition.enabled: false` | Hides the 3D card composition. |
 | `composition.rotation.enabled: false` | Cards stay in their starting positions. |
@@ -17,32 +15,13 @@ touch the components or CSS.
 | `hero.secondaryCta: null` | Hides the "Explore services" button. |
 | `palette.enabled: false` | Uses the regular brand violet in the hero instead of pastels. |
 
-Visitors with **reduced motion** enabled never see the intro or the motion
-loops, whatever these settings say.
+Visitors with **reduced motion** enabled never see the motion loops,
+whatever these settings say.
 
 ## Text
 
 - `hero.badge` (or `null`), `hero.headline.lead`, `hero.headline.emphasis` (violet italic
   part), `hero.description`, `hero.primaryCta`, `hero.secondaryCta`.
-- Intro: `intro.rows` (the 3D letters, one entry per line), `intro.tagline`.
-
-## Intro look and timing
-
-The letters fall one by one from above, land with a small squash and a flash
-of light, then the finished wordmark lights up and fades into the hero
-(about 3.8s in total by default).
-
-- `intro.rows[].size` / `depth` / `tracking`: letter size, extrusion layers,
-  gap between letters.
-- `intro.extrusionStep`: how deep each extrusion layer sits.
-- `intro.fallHeight`: how far above its spot each letter starts (e.g. `75vh`).
-- `initialDelay`, `letterDuration`, `letterStagger` (time between letters),
-  `sweepDuration`, `hold`, `exitDuration`: the timeline in ms. Shorter
-  values make the intro quicker. `maxDuration` is a hard cap.
-- `intro.streaks`, `intro.particles`: backdrop intensity.
-
-To replay the intro while testing, open a new tab or run
-`sessionStorage.removeItem('rapsora:intro-played')` in the browser console.
 
 ## Cards, chips and links
 
@@ -73,7 +52,7 @@ Units are **su** (1 su = 1% of the stage width), so layouts scale fluidly.
 
 ## Colours (pastel palette)
 
-`palette` re-tints the hero and intro with soft pastels while keeping the dark
+`palette` re-tints the hero with soft pastels while keeping the dark
 design. It overrides the brand tokens (`--primary`, `--brand-light`,
 `--brand-dark`) on the hero only, so the header, footer and other sections keep
 the regular brand colours.
@@ -94,9 +73,8 @@ the regular brand colours.
 | File | Role |
 | --- | --- |
 | `hero-config.ts` | All settings. |
-| `cinematic-intro.tsx`, `use-intro-status.ts` | Intro timeline and once-per-session logic. |
 | `hero-content.tsx` | Badge, headline, description, CTAs. |
 | `technology-composition.tsx` | 3D stage, cards, chips, links, pointer parallax. |
 | `interface-mockups.tsx` | The card UIs (edit to change what the cards show). |
 | `background-effects.tsx` | Ambient background layer. |
-| `intro.module.css`, `hero.module.css`, `mockups.module.css` | Visuals and keyframes. Colours come from the global brand tokens (`--primary`, `--brand-light`, …). |
+| `hero.module.css`, `mockups.module.css` | Visuals and keyframes. Colours come from the global brand tokens (`--primary`, `--brand-light`, …). |

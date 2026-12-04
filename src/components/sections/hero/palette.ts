@@ -4,8 +4,7 @@ import { HERO_CONFIG, type PastelTint } from './hero-config';
 const P = HERO_CONFIG.palette;
 
 /**
- * CSS variables that re-tint the hero (and the intro overlay, which renders
- * in a portal outside the section) with the pastel palette.
+ * CSS variables that re-tint the hero with the pastel palette.
  *
  * Overriding --primary / --brand-light / --brand-dark on the hero's root
  * element re-colours everything inside it that uses the brand tokens —
