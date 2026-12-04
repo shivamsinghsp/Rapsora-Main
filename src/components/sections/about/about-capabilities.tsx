@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 
 const CAPABILITIES = [
@@ -32,7 +32,7 @@ export function AboutCapabilities() {
     const [paused, setPaused] = useState(false);
 
     return (
-        <section className="relative w-full py-24 lg:py-40 bg-background overflow-hidden border-t border-black/5 ">
+        <section className="relative w-full py-24 lg:py-40 bg-background overflow-x-clip border-t border-black/5 ">
             <div className="container mx-auto px-6 lg:px-12">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start">
                     

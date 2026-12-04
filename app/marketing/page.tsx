@@ -1,18 +1,11 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
 import {
-  Sparkles,
-  TrendingUp,
   Target,
   BarChart3,
   Layers,
-  CheckCircle2,
-  ArrowRight,
   ShieldCheck,
-  Zap,
 } from 'lucide-react';
 import { ArcGalleryHero } from '@/components/ui/arc-gallery-hero-component';
 import { MarketingServicesGrid } from '@/components/marketing/marketing-services-grid';
@@ -59,7 +52,7 @@ const VALUE_PROPOSITIONS = [
 
 export default function MarketingOverviewPage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. ARC GALLERY HERO SECTION ── */}
       <ArcGalleryHero
         images={MARKETING_GALLERY_IMAGES}

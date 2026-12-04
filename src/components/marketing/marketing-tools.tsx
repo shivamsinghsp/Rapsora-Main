@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { motion } from 'framer-motion';
-import { Wrench, Sparkles } from 'lucide-react';
+import { Wrench } from 'lucide-react';
 import type { MarketingToolItem } from '@/data/marketing-services';
 import { cn } from '@/lib/utils';
 

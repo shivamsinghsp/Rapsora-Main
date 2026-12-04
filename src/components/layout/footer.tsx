@@ -57,6 +57,8 @@ export function Footer() {
                             <a
                                 key={link.label}
                                 href={link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className={cn(
                                     "w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300",
                                     link.colorClass

@@ -26,7 +26,7 @@ const SERVICE_CATEGORIES = [
     {
         title: 'Develop',
         description:
-            'Our engineers build blazing-fast, scalable websites and applications engineered for growth.',
+            'Our engineers build blazing-fast websites, SaaS MVPs, custom portals, and scalable apps engineered for growth.',
         services: [
             { number: '01', name: 'Web Development', href: '/services/web-development' },
             {
@@ -41,7 +41,7 @@ const SERVICE_CATEGORIES = [
             { number: '03', name: 'Desktop Application Development', href: '/services/desktop-app-development' },
             { number: '04', name: 'UI / UX Design Services', href: '/services/ui-ux' },
             { number: '05', name: 'Artificial Intelligence (AI) Integration Services', href: '/services/ai-integration' },
-            { number: '06', name: 'Web and Mobile App Development (End-to-End Solutions)', href: '/services/end-to-end-development' },
+            { number: '06', name: 'Web and Mobile App Development (End-to-End Solutions)', href: '/services/web-development' },
             { number: '07', name: 'E-commerce Application and Website Management', href: '/services/ecommerce' },
             { number: '08', name: 'AI Chatbot and Audio Bot Solutions', href: '/services/ai-chatbot' },
             { number: '09', name: 'Cloud-Based Solutions and Deployment Services', href: '/services/cloud-deployment' },
@@ -161,9 +161,8 @@ function ServiceRow({ service, index }: {
 /* ─────────────────────────────────────────────────────────────
    SERVICE CATEGORY BLOCK — Giant heading + description + rows
 ───────────────────────────────────────────────────────────── */
-function CategoryBlock({ category, index }: {
+function CategoryBlock({ category }: {
     category: typeof SERVICE_CATEGORIES[0];
-    index: number;
 }) {
     const ref = useRef(null);
     const titleRef = useRef(null);
@@ -219,6 +218,43 @@ function CategoryBlock({ category, index }: {
 }
 
 
+
+const PROCESS_STEPS = [
+    { step: '01', title: 'Discovery & Strategy', description: 'Deep-dive into your business, audience, and goals. We uncover what makes you unique and build a strategy around it.' },
+    { step: '02', title: 'Design & Prototype', description: 'We craft stunning visual concepts and interactive prototypes. Every pixel is intentional, every interaction purposeful.' },
+    { step: '03', title: 'Develop & Build', description: 'Clean, performant code brought to life. We build with speed, accessibility, and scalability baked in from day one.' },
+    { step: '04', title: 'Launch & Grow', description: 'We don\'t disappear after launch. Ongoing optimization, analytics, and support to ensure sustained growth.' },
+];
+
+function ProcessStepRow({ item, index }: {
+    item: (typeof PROCESS_STEPS)[number];
+    index: number;
+}) {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: true, margin: '-5% 0px' });
+
+    return (
+        <motion.div
+            ref={ref}
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 1, ease: EASE, delay: index * 0.1 }}
+            className="flex gap-6 py-8 border-b border-foreground/[0.06]  last:border-none"
+        >
+            <span className="text-primary font-heading text-[2rem] lg:text-[2.5rem] font-bold leading-none tracking-tight">
+                {item.step}
+            </span>
+            <div>
+                <h3 className="text-foreground  text-[1.15rem] lg:text-[1.3rem] font-bold tracking-tight">
+                    {item.title}
+                </h3>
+                <p className="mt-2 text-muted-foreground  text-[14px] lg:text-[15px] font-medium leading-[1.7] max-w-md">
+                    {item.description}
+                </p>
+            </div>
+        </motion.div>
+    );
+}
 
 /* ═══════════════════════════════════════════════════════════════
    MAIN SERVICES PAGE
@@ -303,8 +339,8 @@ export default function ServicesPage() {
 
             {/* ── SERVICE CATEGORIES ── */}
             <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-20">
-                {SERVICE_CATEGORIES.map((category, index) => (
-                    <CategoryBlock key={category.title} category={category} index={index} />
+                {SERVICE_CATEGORIES.map((category) => (
+                    <CategoryBlock key={category.title} category={category} />
                 ))}
             </div>
 
@@ -337,37 +373,9 @@ export default function ServicesPage() {
                         </div>
 
                         <div className="lg:col-span-7">
-                            {[
-                                { step: '01', title: 'Discovery & Strategy', description: 'Deep-dive into your business, audience, and goals. We uncover what makes you unique and build a strategy around it.' },
-                                { step: '02', title: 'Design & Prototype', description: 'We craft stunning visual concepts and interactive prototypes. Every pixel is intentional, every interaction purposeful.' },
-                                { step: '03', title: 'Develop & Build', description: 'Clean, performant code brought to life. We build with speed, accessibility, and scalability baked in from day one.' },
-                                { step: '04', title: 'Launch & Grow', description: 'We don\'t disappear after launch. Ongoing optimization, analytics, and support to ensure sustained growth.' },
-                            ].map((item, index) => {
-                                const ref = useRef(null);
-                                const isInView = useInView(ref, { once: true, margin: '-5% 0px' });
-                                return (
-                                    <motion.div
-                                        key={item.step}
-                                        ref={ref}
-                                        initial={{ opacity: 0, y: 30 }}
-                                        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-                                        transition={{ duration: 1, ease: EASE, delay: index * 0.1 }}
-                                        className="flex gap-6 py-8 border-b border-foreground/[0.06]  last:border-none"
-                                    >
-                                        <span className="text-primary font-heading text-[2rem] lg:text-[2.5rem] font-bold leading-none tracking-tight">
-                                            {item.step}
-                                        </span>
-                                        <div>
-                                            <h3 className="text-foreground  text-[1.15rem] lg:text-[1.3rem] font-bold tracking-tight">
-                                                {item.title}
-                                            </h3>
-                                            <p className="mt-2 text-muted-foreground  text-[14px] lg:text-[15px] font-medium leading-[1.7] max-w-md">
-                                                {item.description}
-                                            </p>
-                                        </div>
-                                    </motion.div>
-                                );
-                            })}
+                            {PROCESS_STEPS.map((item, index) => (
+                                <ProcessStepRow key={item.step} item={item} index={index} />
+                            ))}
                         </div>
                     </div>
                 </div>

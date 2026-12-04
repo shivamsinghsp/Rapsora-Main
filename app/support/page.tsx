@@ -8,16 +8,12 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Clock,
-  Cpu,
-  Layers,
-  Lock,
   Server,
   Shield,
   Zap,
 } from 'lucide-react';
 import { ArcGalleryHero } from '@/components/ui/arc-gallery-hero-component';
 import { Button } from '@/components/ui/button';
-import { SUPPORT_SERVICES } from '@/data/support-services';
 import { CtaSection } from '@/components/sections/cta-section';
 import { ContactFormSection } from '@/components/sections/contact-form-section';
 
@@ -122,7 +118,7 @@ const SUPPORT_GUARANTEES = [
 
 export default function SupportOverviewPage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. ARC GALLERY HERO SECTION ── */}
       <ArcGalleryHero
         images={SUPPORT_GALLERY_IMAGES}
@@ -251,7 +247,7 @@ export default function SupportOverviewPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SUPPORT_GUARANTEES.map((item, idx) => {
+            {SUPPORT_GUARANTEES.map((item) => {
               const Icon = item.icon;
               return (
                 <div

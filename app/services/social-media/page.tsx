@@ -1,14 +1,11 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
 import {
   Linkedin,
   Instagram,
   Youtube,
   Twitter,
-  Share2,
-  Sparkles,
   CheckCircle2,
 } from 'lucide-react';
 import { ServiceDetailHero } from '@/components/marketing/service-detail-hero';
@@ -59,7 +56,7 @@ const PLATFORMS = [
 
 export default function SocialMediaPage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. SOCIAL MEDIA HERO WITH METRICS ── */}
       <ServiceDetailHero service={SERVICE} />
 
@@ -77,7 +74,7 @@ export default function SocialMediaPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PLATFORMS.map((platform, idx) => {
+            {PLATFORMS.map((platform) => {
               const IconComp = platform.icon;
               return (
                 <div

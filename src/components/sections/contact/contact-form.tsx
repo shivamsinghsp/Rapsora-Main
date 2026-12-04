@@ -2,9 +2,8 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Loader2, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { GooeyCTA } from '@/components/shared/gooey-cta';
-import { Magnetic } from '@/components/shared/magnetic';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -188,7 +187,7 @@ export function ContactForm() {
                                     <CheckCircle2 className="w-10 h-10 text-primary" />
                                 </motion.div>
                                 <h3 className="text-3xl font-heading font-medium tracking-tight mb-3">Thanks for reaching out!</h3>
-                                <p className="text-foreground/50 text-center max-w-sm">We've received your message and our team will get back to you within 24-48 hours.</p>
+                                <p className="text-foreground/50 text-center max-w-sm">We&apos;ve received your message and our team will get back to you within 24-48 hours.</p>
                             </motion.div>
                         )}
                     </AnimatePresence>

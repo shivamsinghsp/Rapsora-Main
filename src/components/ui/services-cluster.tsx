@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface ServiceItem {
@@ -39,7 +39,7 @@ export const CATEGORIES: CategoryData[] = [
     id: 'develop',
     heading: 'Develop',
     bgWord: 'DEVELOP',
-    description: 'Our engineers build blazing-fast, scalable websites and applications engineered for growth.',
+    description: 'Our engineers build blazing-fast websites, SaaS MVPs, custom portals, and scalable apps engineered for growth.',
     services: [
       { id: 'web-development', number: '01', name: 'Web Development', href: '/services/web-development' },
       {
@@ -107,8 +107,6 @@ export function ServicesCluster({
   const activeCategory = React.useMemo(() => {
     return categories.find((c) => c.id === activeCategoryId) || categories[0];
   }, [categories, activeCategoryId]);
-
-  const activeIndex = categories.findIndex((c) => c.id === activeCategory.id);
 
   // Keyboard navigation between categories
   const handleKeyDown = (e: React.KeyboardEvent, index: number) => {

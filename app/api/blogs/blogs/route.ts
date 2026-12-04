@@ -10,7 +10,7 @@ export async function GET(req: Request) {
         const category = searchParams.get('category');
         const status = searchParams.get('status');
 
-        const query: any = {};
+        const query: Record<string, string> = {};
         if (category && category !== 'all') query.category = category;
         if (status) query.status = status;
 
@@ -40,9 +40,12 @@ export async function POST(req: Request) {
         });
 
         return NextResponse.json({ success: true, data: newBlog }, { status: 201 });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Create blog error:', error);
-        if (error.code === 11000) {
+        const errCode = typeof error === 'object' && error !== null && 'code' in error
+            ? (error as { code?: number }).code
+            : undefined;
+        if (errCode === 11000) {
              return NextResponse.json({ success: false, error: 'Warning: Slug already exists' }, { status: 400 });
         }
         return NextResponse.json({ success: false, error: 'Failed to create blog' }, { status: 500 });

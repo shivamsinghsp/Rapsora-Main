@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion';
 import { TestimonialsSection } from '@/components/sections/testimonials-section';
-import { ArrowDown } from 'lucide-react';
 
 export default function TestimonialsPage() {
     return (
@@ -37,7 +36,7 @@ export default function TestimonialsPage() {
                         transition={{ duration: 1, delay: 0.3 }}
                         className="text-xl sm:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-16"
                     >
-                        We don't just build websites; we engineer behavioral shifts. Read how we've pivoted the trajectories of world-class brands.
+                        We don&apos;t just build websites; we engineer behavioral shifts. Read how we&apos;ve pivoted the trajectories of world-class brands.
                     </motion.p>
 
                     <motion.div 

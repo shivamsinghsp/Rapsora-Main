@@ -15,7 +15,7 @@ const SERVICE = DESIGN_SERVICES['ui-ux'];
 
 export default function UIUXPage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. ARC GALLERY HERO WITH LIVE METRICS ── */}
       <DesignServiceHero service={SERVICE} />
 

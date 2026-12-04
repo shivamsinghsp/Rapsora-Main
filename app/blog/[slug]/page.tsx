@@ -1,9 +1,10 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { extractInitials } from '@/lib/utils';
-import { ArrowLeft, ArrowUpRight, Calendar, Clock, Share2, Twitter, Linkedin, Facebook } from 'lucide-react';
-import { BLOG_POSTS, IBlogPost } from '@/data/blogs';
-import ReadingProgress from '@/components/shared/reading-progress'; // I'll create this or add it here
+import { ArrowLeft, ArrowUpRight, Twitter, Linkedin, Facebook } from 'lucide-react';
+import { BLOG_POSTS, type IBlogPost } from '@/data/blogs';
+import ReadingProgress from '@/components/shared/reading-progress';
+import { siteConfig } from '@/constants/site';
 
 async function getBlogPost(slug: string) {
     // Try mock data first for speed and reliability in this dev context
@@ -28,9 +29,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
     const relatedPosts = await getRelatedPosts(post.category, post.slug);
     const initials = extractInitials(post.authorName || 'Rapsora Editor');
+    const postUrl = `${siteConfig.url}/blog/${post.slug}`;
+    const shareLinks = [
+        {
+            name: 'Share on X (Twitter)',
+            icon: Twitter,
+            href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(post.title)}`,
+        },
+        {
+            name: 'Share on LinkedIn',
+            icon: Linkedin,
+            href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`,
+        },
+        {
+            name: 'Share on Facebook',
+            icon: Facebook,
+            href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`,
+        },
+    ];
 
     return (
-        <main className="min-h-screen pt-32 pb-24 bg-background text-foreground overflow-x-hidden selection:bg-primary/30">
+        <main className="min-h-screen pt-32 pb-24 bg-background text-foreground overflow-x-clip selection:bg-primary/30">
             <ReadingProgress />
             
             {/* Header Content Section */}
@@ -66,10 +85,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     <div className="space-y-6 pt-6">
                         <p className="text-[10px] font-black uppercase tracking-[0.25em] text-foreground/20">DISTRIBUTE INSIGHT</p>
                         <div className="flex items-center gap-2">
-                            {[Twitter, Linkedin, Facebook].map((Icon, i) => (
-                                <button key={i} className="w-12 h-12 rounded-2xl bg-foreground/5 flex items-center justify-center hover:bg-primary hover:text-white hover:-translate-y-1 transition-all duration-300">
+                            {shareLinks.map(({ name, icon: Icon, href }) => (
+                                <a
+                                    key={name}
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={name}
+                                    className="w-12 h-12 rounded-2xl bg-foreground/5 flex items-center justify-center hover:bg-primary hover:text-white hover:-translate-y-1 transition-all duration-300"
+                                >
                                     <Icon className="w-4 h-4" />
-                                </button>
+                                </a>
                             ))}
                         </div>
                     </div>
@@ -142,8 +168,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         </div>
                         
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
-                           {relatedPosts.map((relatedPost: any) => (
-                               <Link key={relatedPost._id.toString()} href={`/blog/${relatedPost.slug}`} className="group block space-y-8">
+                           {relatedPosts.map((relatedPost: IBlogPost) => (
+                               <Link key={relatedPost._id} href={`/blog/${relatedPost.slug}`} className="group block space-y-8">
                                    <div className="relative w-full aspect-[16/10] rounded-[2rem] lg:rounded-[3rem] overflow-hidden bg-foreground/5">
                                        <img 
                                            src={relatedPost.coverImage} 

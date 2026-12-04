@@ -1,11 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
+import type { WorkItem } from '@/types';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function WorkGrid({ works }: { works: any[] }) {
+export function WorkGrid({ works }: { works: WorkItem[] }) {
     if (!works || works.length === 0) return null;
 
     return (
@@ -66,7 +66,7 @@ export function WorkGrid({ works }: { works: any[] }) {
                                             <path d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent" id="circle" />
                                             <text>
                                                 <textPath href="#circle" className="text-[12px] font-bold uppercase tracking-widest fill-current">
-                                                    Let's talk SEO • Let's talk websites • Let's talk branding •
+                                                    Let&apos;s talk SEO • Let&apos;s talk websites • Let&apos;s talk branding •
                                                 </textPath>
                                             </text>
                                         </svg>

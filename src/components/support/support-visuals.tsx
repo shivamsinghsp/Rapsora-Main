@@ -1,25 +1,16 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
 import {
-  Activity,
   CheckCircle2,
   Clock,
-  Cpu,
-  Globe,
   Lock,
-  RefreshCw,
   Server,
   Shield,
-  ShieldAlert,
   ShieldCheck,
   TrendingUp,
   Zap,
-  Users,
   Compass,
-  Layers,
-  FileCode,
 } from 'lucide-react';
 
 /* -------------------------------------------------------------------------- */

@@ -14,7 +14,7 @@ const SERVICE = MARKETING_SERVICES['content-strategy'];
 
 export default function ContentStrategyPage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. CONTENT STRATEGY HERO WITH METRICS ── */}
       <ServiceDetailHero service={SERVICE} />
 
@@ -23,6 +23,7 @@ export default function ContentStrategyPage() {
 
       {/* ── 3. 5-STEP EDITORIAL WORKFLOW ── */}
       <MarketingProcess
+        id="workflow"
         steps={SERVICE.process}
         title="Our editorial workflow."
         titleHighlight="From ideation to impact."

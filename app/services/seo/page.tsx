@@ -14,7 +14,7 @@ const SERVICE = MARKETING_SERVICES['seo'];
 
 export default function SeoServicePage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. SEO HERO WITH METRICS ── */}
       <ServiceDetailHero service={SERVICE} />
 

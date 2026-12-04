@@ -1,24 +1,17 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
 import {
   Database,
   Server,
   ShieldCheck,
   Workflow,
-  BarChart3,
-  Layers,
-  Coins,
-  Cpu,
 } from 'lucide-react';
 import { PanoramicSpreadHero } from '@/components/ui/panoramic-spread-hero';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
 import { CtaSection } from '@/components/sections/cta-section';
 import { ContactFormSection } from '@/components/sections/contact-form-section';
 import { DEVELOP_SERVICES } from '@/data/develop-services';
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SERVICE = DEVELOP_SERVICES['erp'];
 
@@ -156,7 +149,7 @@ export default function ErpSolutionsPage() {
   const activeSnippet = CODE_TABS.find((t) => t.id === activeTab) || CODE_TABS[0];
 
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. 3D PANORAMIC SPREAD HERO ── */}
       <PanoramicSpreadHero
         serviceId="erp"
@@ -220,7 +213,7 @@ export default function ErpSolutionsPage() {
                   <div>
                     <div className="flex items-center justify-between mb-6">
                       <span className="font-mono text-sm font-bold text-primary">
-                        {pillar.number} // {pillar.tag}
+                        {pillar.number} {'//'} {pillar.tag}
                       </span>
                       <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                         <IconComp className="w-6 h-6" />
@@ -282,31 +275,28 @@ export default function ErpSolutionsPage() {
                 <div className="flex items-center gap-1.5 bg-neutral-950/80 p-1 rounded-lg border border-white/5">
                   <button
                     onClick={() => setActiveTab('ledger')}
-                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${
-                      activeTab === 'ledger'
-                        ? 'bg-primary text-primary-foreground font-bold'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
+                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${activeTab === 'ledger'
+                      ? 'bg-primary text-primary-foreground font-bold'
+                      : 'text-neutral-400 hover:text-white'
+                      }`}
                   >
                     Double-Entry Core
                   </button>
                   <button
                     onClick={() => setActiveTab('inventory')}
-                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${
-                      activeTab === 'inventory'
-                        ? 'bg-primary text-primary-foreground font-bold'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
+                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${activeTab === 'inventory'
+                      ? 'bg-primary text-primary-foreground font-bold'
+                      : 'text-neutral-400 hover:text-white'
+                      }`}
                   >
                     Inventory Worker
                   </button>
                   <button
                     onClick={() => setActiveTab('tax')}
-                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${
-                      activeTab === 'tax'
-                        ? 'bg-primary text-primary-foreground font-bold'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
+                    className={`px-3 py-1 rounded text-xs font-mono transition-all ${activeTab === 'tax'
+                      ? 'bg-primary text-primary-foreground font-bold'
+                      : 'text-neutral-400 hover:text-white'
+                      }`}
                   >
                     Tax Nexus
                   </button>

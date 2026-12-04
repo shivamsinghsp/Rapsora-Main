@@ -91,9 +91,9 @@ export function FocusRail({
       // Debounce: prevent rapid firing from inertia scrolling (400ms lockout)
       if (now - lastWheelTime.current < 400) return;
 
-      // Detect horizontal scroll primarily, but also fallback to vertical if shift is held
+      // Only handle horizontal scroll, or vertical scroll when Shift is held
       const isHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-      const delta = isHorizontal ? e.deltaX : e.deltaY;
+      const delta = isHorizontal ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
 
       // Threshold to avoid accidental micro-scrolls
       if (Math.abs(delta) > 20) {

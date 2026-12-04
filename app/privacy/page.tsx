@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
     return (
-        <main className="relative pt-40 pb-24 bg-background px-6 overflow-hidden">
+        <main className="relative pt-40 pb-24 bg-background px-6 overflow-x-clip">
             {/* Background Accent */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/3 pointer-events-none" />
             

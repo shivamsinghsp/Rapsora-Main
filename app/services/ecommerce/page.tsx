@@ -1,30 +1,17 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
 import {
   ShoppingCart,
   CreditCard,
-  Rocket,
   ShieldCheck,
-  Zap,
-  Database,
-  Layers,
-  ArrowRight,
-  CheckCircle2,
   Workflow,
-  TrendingUp,
-  PackageCheck,
-  RefreshCw,
-  Terminal,
 } from 'lucide-react';
 import { PanoramicSpreadHero } from '@/components/ui/panoramic-spread-hero';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
 import { CtaSection } from '@/components/sections/cta-section';
 import { ContactFormSection } from '@/components/sections/contact-form-section';
 import { DEVELOP_SERVICES } from '@/data/develop-services';
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SERVICE = DEVELOP_SERVICES['ecommerce'];
 
@@ -200,7 +187,7 @@ export default function EcommercePage() {
   const activeSnippet = CODE_TABS.find((t) => t.id === activeTab) || CODE_TABS[0];
 
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. 3D PANORAMIC SPREAD HERO ── */}
       <PanoramicSpreadHero
         serviceId="ecommerce"
@@ -264,7 +251,7 @@ export default function EcommercePage() {
                   <div>
                     <div className="flex items-center justify-between mb-6">
                       <span className="font-mono text-sm font-bold text-primary">
-                        {pillar.number} // {pillar.tag}
+                        {pillar.number} {'//'} {pillar.tag}
                       </span>
                       <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                         <IconComp className="w-6 h-6" />
@@ -328,11 +315,10 @@ export default function EcommercePage() {
                     <button
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id as 'checkout' | 'inventory' | 'sync')}
-                      className={`px-3 py-1 rounded text-xs font-mono transition-all ${
-                        activeTab === tab.id
-                          ? 'bg-primary text-primary-foreground font-bold'
-                          : 'text-neutral-400 hover:text-white'
-                      }`}
+                      className={`px-3 py-1 rounded text-xs font-mono transition-all ${activeTab === tab.id
+                        ? 'bg-primary text-primary-foreground font-bold'
+                        : 'text-neutral-400 hover:text-white'
+                        }`}
                     >
                       {tab.tabLabel}
                     </button>

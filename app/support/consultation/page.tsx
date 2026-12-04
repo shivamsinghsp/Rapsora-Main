@@ -50,7 +50,7 @@ const CONSULTATION_FORMATS = [
 
 export default function ConsultationPage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. EDITORIAL HERO WITH STRATEGIC ROADMAP VISUAL ── */}
       <SupportHero
         service={SERVICE}

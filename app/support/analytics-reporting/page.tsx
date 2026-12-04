@@ -11,13 +11,13 @@ import { AnalyticsReportingHeroVisual } from '@/components/support/support-visua
 import { CtaSection } from '@/components/sections/cta-section';
 import { ContactFormSection } from '@/components/sections/contact-form-section';
 import { SUPPORT_SERVICES } from '@/data/support-services';
-import { BarChart3, Target, LineChart, CheckCircle2 } from 'lucide-react';
+import { BarChart3, Target, LineChart } from 'lucide-react';
 
 const SERVICE = SUPPORT_SERVICES['analytics-reporting'];
 
 export default function AnalyticsReportingPage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. EDITORIAL HERO WITH CONVERSION INTELLIGENCE CONSOLE ── */}
       <SupportHero
         service={SERVICE}

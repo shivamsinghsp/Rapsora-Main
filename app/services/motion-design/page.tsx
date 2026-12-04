@@ -15,7 +15,7 @@ const SERVICE = DESIGN_SERVICES['motion-design'];
 
 export default function MotionDesignPage() {
   return (
-    <main className="relative bg-background overflow-hidden text-foreground">
+    <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. ARC GALLERY HERO WITH LIVE METRICS ── */}
       <DesignServiceHero service={SERVICE} />
 

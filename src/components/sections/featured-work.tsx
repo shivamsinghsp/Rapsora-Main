@@ -2,9 +2,8 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronRight, TrendingUp } from 'lucide-react';
+import { ArrowUpRight, TrendingUp } from 'lucide-react';
 import { PROJECTS, Project } from '@/data/projects';
-import Image from 'next/image';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 

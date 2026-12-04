@@ -40,7 +40,7 @@ export function ContactFormSection() {
     };
 
     return (
-        <section className="relative w-full bg-background py-20 lg:py-32 overflow-hidden z-20">
+        <section className="relative w-full bg-background py-20 lg:py-32 overflow-x-clip z-20">
             <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16">
                 <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
 
@@ -125,7 +125,7 @@ export function ContactFormSection() {
 
                                     {/* Service Interest Pills */}
                                     <div>
-                                        <p className="text-[14px] font-medium text-foreground mb-4">I'm interested in...</p>
+                                        <p className="text-[14px] font-medium text-foreground mb-4">I&apos;m interested in...</p>
                                         <div className="flex flex-wrap gap-3">
                                             {SERVICES.map((service) => {
                                                 const isSelected = selectedServices.includes(service);
@@ -192,7 +192,7 @@ export function ContactFormSection() {
                                     </motion.div>
                                     <h3 className="text-3xl font-heading font-medium tracking-tight mb-3">Thanks for reaching out!</h3>
                                     <p className="text-foreground/50 text-center max-w-sm">
-                                        We've received your message and our team will get back to you within 24-48 hours.
+                                        We&apos;ve received your message and our team will get back to you within 24-48 hours.
                                     </p>
                                 </motion.div>
                             )}

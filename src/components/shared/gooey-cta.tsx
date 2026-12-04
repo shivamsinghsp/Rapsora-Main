@@ -36,15 +36,15 @@ export function GooeyCTA({
     const filterId = useId();
 
     const baseClasses = cn(
-        "relative flex items-center h-[56px] w-fit min-w-[240px] group focus-visible:outline-none",
+        "relative flex items-center h-[56px] w-fit min-w-[220px] rounded-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2",
         disabled ? "opacity-70 cursor-not-allowed" : "cursor-pointer",
         className
     );
 
     const content = (
         <>
-            {/* SVG Filter Definition */}
-            <svg width="0" height="0" className="absolute hidden">
+            {/* SVG Filter Definition — keep mounted (not display:none) so url(#filterId) stays active */}
+            <svg width="0" height="0" aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden">
                 <filter id={filterId}>
                     <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur" />
                     <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
@@ -72,7 +72,7 @@ export function GooeyCTA({
 
             {/* Sharp Foreground Layer */}
             <div className="relative z-10 flex w-full h-full items-center">
-                <span className={cn("pl-7 pr-[84px] text-[18px] font-bold leading-none tracking-tight w-full pointer-events-none selection:bg-transparent whitespace-nowrap", textColorClass)}>
+                <span className={cn("inline-flex h-full w-full items-center justify-center pl-[22px] pr-[88px] text-center text-[18px] font-bold leading-none tracking-tight pointer-events-none selection:bg-transparent whitespace-nowrap", textColorClass)}>
                     {text}
                 </span>
 

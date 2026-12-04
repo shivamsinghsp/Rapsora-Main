@@ -1,4 +1,4 @@
-import { BLOG_POSTS } from '@/data/blogs';
+import { BLOG_POSTS, type IBlogPost } from '@/data/blogs';
 import { BlogHero } from '@/components/sections/blog/blog-hero';
 import { BlogCard } from '@/components/sections/blog/blog-card';
 import { NewsletterCTA } from '@/components/sections/blog/newsletter-cta';
@@ -14,7 +14,7 @@ async function getPosts(category?: string) {
         }
         
         return posts;
-    } catch (e) {
+    } catch {
         return [];
     }
 }
@@ -38,7 +38,7 @@ export default async function BlogPage({
             {/* Featured Posts Row (3 items across) */}
             <section className="relative w-full px-4 md:px-12 mx-auto max-w-[1920px] mb-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
-                    {featuredPosts.map((post: any, idx) => (
+                    {featuredPosts.map((post: IBlogPost, idx) => (
                         <BlogCard key={post._id} post={post} idx={idx} />
                     ))}
                 </div>
@@ -50,7 +50,7 @@ export default async function BlogPage({
             {/* Standard Grid */}
             <section className="relative w-full px-4 md:px-12 mx-auto max-w-[1920px] mb-16 lg:mb-32">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 gap-y-16 lg:gap-y-24">
-                    {standardPosts.map((post: any, idx) => (
+                    {standardPosts.map((post: IBlogPost, idx) => (
                         <BlogCard key={post._id} post={post} idx={idx + 3} />
                     ))}
                 </div>

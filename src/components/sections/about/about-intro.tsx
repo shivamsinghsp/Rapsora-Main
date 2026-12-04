@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion';
 import { Sparkles, ArrowRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 export function AboutIntro() {
     return (
@@ -63,7 +62,7 @@ export function AboutIntro() {
                             transition={{ duration: 0.8, delay: 0.5 }}
                         >
                             <button className="group flex items-center gap-4 text-foreground font-bold tracking-tight hover:text-primary transition-colors duration-300">
-                                <span className="text-lg">Let's craft your edge</span>
+                                <span className="text-lg">Let&apos;s craft your edge</span>
                                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground/5 group-hover:bg-primary group-hover:text-white transition-all transform group-hover:rotate-45">
                                     <ArrowRight className="h-5 w-5" />
                                 </div>

@@ -4,8 +4,9 @@ import { motion } from 'framer-motion';
 import { WorkHero } from '@/components/sections/work/work-hero';
 import { WorkGrid } from '@/components/sections/work/work-grid';
 import { LetWorkMarquee } from '@/components/sections/work/work-marquee';
+import type { WorkItem } from '@/types';
 
-export function WorkClient({ works }: { works: any[], categories: Record<string, number> }) {
+export function WorkClient({ works }: { works: WorkItem[], categories: Record<string, number> }) {
     return (
         <div className="flex flex-col w-full relative">
             {/* Work Hero */}
