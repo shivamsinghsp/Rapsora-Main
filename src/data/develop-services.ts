@@ -844,7 +844,7 @@ module "ecs_cluster" {
         id: 'checkout-engine',
         title: 'Zero-Friction Checkout Engine',
         category: 'Stripe & Multi-Currency',
-        imageSrc: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1000&q=80',
+        imageSrc: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80',
         alt: 'High-conversion checkout funnel with localized currency conversion and fraud detection shields',
         techTags: ['Stripe Elements', '1-Click Pay', '3D Secure 2.0'],
       },

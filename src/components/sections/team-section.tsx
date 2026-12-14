@@ -6,7 +6,7 @@ import { motion, useInView } from 'framer-motion';
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /* ─────────────────────────────────────────────────────────────
-   TEAM DATA — Founder & Co-Founder
+   TEAM DATA — Founder
 ───────────────────────────────────────────────────────────── */
 export const TEAM_MEMBERS = [
     {
@@ -15,14 +15,6 @@ export const TEAM_MEMBERS = [
         hook: 'BUILDING THE FUTURE',
         bio: 'Leading product vision and business growth while transforming ideas into scalable, real-world solutions.',
         image: '/images/Ashish-portrait.jpg',
-        socials: { linkedin: '#', twitter: '#' },
-    },
-    {
-        name: 'Xxxx Xxxx',
-        role: 'Co-Founder',
-        hook: 'STRATEGIC INNOVATION',
-        bio: 'Driving technical excellence and strategic operations for sustainable digital growth.',
-        image: '/images/blank-portrait.png',
         socials: { linkedin: '#', twitter: '#' },
     },
 ];
@@ -80,16 +72,16 @@ export function TeamSection() {
                 </div>
 
                 {/* ═══════════════════════════════════════════
-                    2-MEMBER CARDS GRID (Founder & Co-Founder)
+                    CENTERED FOUNDER CARD
                 ═══════════════════════════════════════════ */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 max-w-4xl mx-auto">
+                <div className="flex justify-center">
                     {m.map((member, index) => (
                         <motion.div
                             key={member.name + index}
                             initial={{ opacity: 0, y: 40 }}
                             animate={isInView ? { opacity: 1, y: 0 } : {}}
                             transition={{ duration: 0.9, ease: EASE, delay: index * 0.15 }}
-                            className="group relative overflow-hidden rounded-[2rem] aspect-[3/4] shadow-xl"
+                            className="group relative w-full max-w-[380px] sm:max-w-[420px] overflow-hidden rounded-[2rem] aspect-[3/4] shadow-xl"
                         >
                             <img
                                 src={member.image}

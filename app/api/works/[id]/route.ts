@@ -5,11 +5,11 @@ import Work from '@/models/Work';
 // GET /api/works/[id] — fetch single work
 export async function GET(
     req: NextRequest,
-    context: { params: Promise<{ id: string }> } | { params: { id: string } }
+    context: { params: Promise<{ id: string }> }
 ) {
     try {
         await dbConnect();
-        const { id } = await (context.params as Promise<{ id: string }>);
+        const { id } = await context.params;
         const isMongoId = id.match(/^[0-9a-fA-F]{24}$/);
         const work = isMongoId
             ? await Work.findById(id).lean()
@@ -29,11 +29,11 @@ export async function GET(
 // PUT /api/works/[id] — update
 export async function PUT(
     req: NextRequest,
-    context: { params: Promise<{ id: string }> } | { params: { id: string } }
+    context: { params: Promise<{ id: string }> }
 ) {
     try {
         await dbConnect();
-        const { id } = await (context.params as Promise<{ id: string }>);
+        const { id } = await context.params;
         const body = await req.json();
 
         if (body.title) {
@@ -56,11 +56,11 @@ export async function PUT(
 // DELETE /api/works/[id] — delete
 export async function DELETE(
     req: NextRequest,
-    context: { params: Promise<{ id: string }> } | { params: { id: string } }
+    context: { params: Promise<{ id: string }> }
 ) {
     try {
         await dbConnect();
-        const { id } = await (context.params as Promise<{ id: string }>);
+        const { id } = await context.params;
         const work = await Work.findByIdAndDelete(id);
 
         if (!work) {

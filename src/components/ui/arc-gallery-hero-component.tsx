@@ -113,9 +113,9 @@ export const ArcGalleryHero: React.FC<ArcGalleryHeroProps> = ({
             const angle = startAngle + step * i; // degrees
             const angleRad = (angle * Math.PI) / 180;
 
-            // Calculate x and y positions on the arc
-            const x = Math.cos(angleRad) * dimensions.radius;
-            const y = Math.sin(angleRad) * dimensions.radius;
+            // Calculate x and y positions on the arc (rounded so SSR and CSSOM match cleanly)
+            const x = Number((Math.cos(angleRad) * dimensions.radius).toFixed(2));
+            const y = Number((Math.sin(angleRad) * dimensions.radius).toFixed(2));
 
             return (
               <div

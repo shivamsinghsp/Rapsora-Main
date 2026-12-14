@@ -38,7 +38,7 @@ export const BLOG_POSTS: IBlogPost[] = [
         We're back in the lab now, refreshed and ready to engineer more desire for our global clients. Dublin was just the beginning.`,
         readTime: "4 min read",
         category: "news & culture",
-        coverImage: "https://images.unsplash.com/photo-1543269664-56d56637e6f8?w=1600&q=80&auto=format&fit=crop",
+        coverImage: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1600&q=80&auto=format&fit=crop",
         authorName: "Aditya Singh",
         authorImage: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop",
         publishedAt: "2026-12-20T10:00:00Z"

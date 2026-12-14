@@ -23,7 +23,7 @@ export function HeroBackdropMotif({ slide, index, count }: HeroBackdropMotifProp
             className="pointer-events-none absolute inset-0 overflow-hidden select-none"
         >
             {/* ── 1. Oversized ghost editorial typography filling negative space ── */}
-            <div className="mx-auto relative h-full max-w-[1440px]">
+            <div className="pointer-events-none absolute inset-0 mx-auto max-w-[1440px]">
                 <p
                     className="font-heading absolute -right-[2%] top-[12%] hidden whitespace-nowrap text-[clamp(4.5rem,9.5vw,9rem)] font-extrabold leading-none tracking-[-0.04em] opacity-[0.055] sm:block"
                     style={{ color: ink }}
@@ -40,7 +40,7 @@ export function HeroBackdropMotif({ slide, index, count }: HeroBackdropMotifProp
             </div>
 
             {/* ── 2. Architectural margin rails & registration crosshairs ── */}
-            <div className="mx-auto relative h-full max-w-[1440px] px-4 sm:px-10 lg:px-20">
+            <div className="pointer-events-none absolute inset-0 mx-auto max-w-[1440px] px-4 sm:px-10 lg:px-20">
                 <div className="relative hidden h-full w-full sm:block">
                     {/* Vertical left & right guide hairlines */}
                     <span
