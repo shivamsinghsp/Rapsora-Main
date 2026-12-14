@@ -1,4 +1,4 @@
-import type { ShowcaseTheme } from './hero-showcase';
+import type { ShowcaseMotif, ShowcaseTheme } from './hero-showcase';
 
 /**
  * PROJECTS — single source of truth for RapSora's case studies.
@@ -45,6 +45,10 @@ export interface ProjectShowcase {
     photo?: ShowcasePhoto;
     /** Background colour theme for the slide (see SHOWCASE_THEMES). */
     theme: ShowcaseTheme;
+    /** Optional background illustration motif (defaults to theme motif). */
+    motif?: ShowcaseMotif;
+    /** Optional oversized ghost word in the backdrop (defaults to first category). */
+    backdropWord?: string;
     /** Public URL of the live product; adds a "Visit live site" button. */
     liveUrl?: string;
 }
@@ -88,6 +92,8 @@ export const PROJECTS: Project[] = [
             order: 1,
             headline: 'Take Smart — digitizing a modern grocery supply chain',
             theme: 'mint',
+            motif: 'logistics',
+            backdropWord: 'SUPPLY CHAIN',
             photo: {
                 src: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=80&auto=format&fit=crop',
                 alt: 'Fresh fruit and vegetables stacked on supermarket shelves',
@@ -114,6 +120,8 @@ export const PROJECTS: Project[] = [
             order: 3,
             headline: 'Hridika Jewels — a luxury jewellery brand, made digital',
             theme: 'blush',
+            motif: 'facets',
+            backdropWord: 'ATELIER',
             photo: {
                 src: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=900&q=80&auto=format&fit=crop',
                 alt: 'Fine jewellery displayed on a soft background',
@@ -140,6 +148,8 @@ export const PROJECTS: Project[] = [
             order: 2,
             headline: 'Shynr — a modern hiring & consultancy experience',
             theme: 'sky',
+            motif: 'network',
+            backdropWord: 'TALENT',
             photo: {
                 src: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=900&q=80&auto=format&fit=crop',
                 alt: 'Smiling professional in a modern office',
@@ -166,6 +176,8 @@ export const PROJECTS: Project[] = [
             order: 4,
             headline: 'Kanpur Architect — a high-end portfolio for architecture',
             theme: 'sand',
+            motif: 'blueprint',
+            backdropWord: 'ARCHITECTURE',
             photo: {
                 src: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=80&auto=format&fit=crop',
                 alt: 'Architectural drawings and plans on a desk',
