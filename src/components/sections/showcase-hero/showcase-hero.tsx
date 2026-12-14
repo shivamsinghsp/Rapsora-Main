@@ -164,26 +164,36 @@ export function ShowcaseHero({ slides }: ShowcaseHeroProps) {
                     {/* ── Devices + photo ── */}
                     <div className="relative order-1 mx-auto w-full max-w-[600px] pb-[9%] sm:max-w-[680px] lg:order-2 lg:max-w-[760px] lg:pb-[6%]">
                         <LaptopMockup>
-                            <AnimatePresence initial={false}>
-                                <motion.div
-                                    key={slide.id}
-                                    className="absolute inset-0"
-                                    initial={{ opacity: 0, scale: 1.03 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    transition={fade}
-                                >
-                                    <SafeImage
-                                        src={slide.desktopImage}
-                                        alt={`${slide.client} website on a laptop screen`}
-                                        fill
-                                        priority={index === 0}
-                                        sizes="(min-width: 1024px) 44vw, (min-width: 640px) 80vw, 92vw"
-                                        className="object-cover object-top"
-                                        fallback={<ScreenFallback slide={slide} />}
-                                    />
-                                </motion.div>
-                            </AnimatePresence>
+                            {slides.map((s, i) => {
+                                const active = i === index;
+                                return (
+                                    <motion.div
+                                        key={s.id}
+                                        aria-hidden={!active}
+                                        initial={false}
+                                        animate={{
+                                            opacity: active ? 1 : 0,
+                                            scale: active ? 1 : 1.02,
+                                        }}
+                                        transition={fade}
+                                        className="absolute inset-0"
+                                        style={{
+                                            zIndex: active ? 2 : 1,
+                                            pointerEvents: active ? 'auto' : 'none',
+                                        }}
+                                    >
+                                        <SafeImage
+                                            src={s.desktopImage}
+                                            alt={`${s.client} website on a laptop screen`}
+                                            fill
+                                            priority
+                                            sizes="(min-width: 1024px) 44vw, (min-width: 640px) 80vw, 92vw"
+                                            className="object-cover object-top"
+                                            fallback={<ScreenFallback slide={s} />}
+                                        />
+                                    </motion.div>
+                                );
+                            })}
                         </LaptopMockup>
 
                         <AnimatePresence initial={false} custom={direction}>
