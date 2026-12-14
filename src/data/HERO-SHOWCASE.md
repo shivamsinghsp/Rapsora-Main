@@ -21,6 +21,8 @@ showcase: {
     enabled: true,            // false = hidden from the hero, kept in the data
     order: 5,                 // position; lower comes first
     theme: 'lavender',        // sky | blush | lavender | mint | sand
+    motif: 'editorial',       // optional: blueprint | logistics | facets | network | editorial (defaults to theme)
+    backdropWord: 'PLATFORM', // optional: oversized background word (defaults to first category)
     headline: 'PledgeUp — …', // optional, defaults to "title — subtitle"
     summary: '…',             // optional, defaults to description (3–5 lines read best)
     desktopImage: 'https://…',// optional, defaults to image: the laptop screenshot

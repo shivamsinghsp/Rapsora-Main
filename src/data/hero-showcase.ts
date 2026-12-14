@@ -26,6 +26,8 @@ export const HERO_SHOWCASE_SETTINGS = {
     liveSiteLabel: 'Visit live site',
 } as const;
 
+export type ShowcaseMotif = 'blueprint' | 'logistics' | 'facets' | 'network' | 'editorial';
+
 /**
  * Slide colour themes. Each is a soft pastel backdrop (as in the reference
  * design) with a matching deep `ink` for the heading and buttons.
@@ -37,30 +39,35 @@ export const SHOWCASE_THEMES = {
         glowA: 'rgba(125, 182, 255, 0.55)',
         glowB: 'rgba(214, 170, 255, 0.45)',
         ink: '#173a8a',
+        defaultMotif: 'network' as ShowcaseMotif,
     },
     blush: {
         background: 'linear-gradient(120deg, #fbe0ea 0%, #f6d3e4 35%, #fbe8ea 70%, #fff3ea 100%)',
         glowA: 'rgba(255, 160, 196, 0.5)',
         glowB: 'rgba(255, 214, 170, 0.5)',
         ink: '#7a1f4b',
+        defaultMotif: 'facets' as ShowcaseMotif,
     },
     lavender: {
         background: 'linear-gradient(120deg, #ece4ff 0%, #ddd2fb 38%, #ece6fd 70%, #f8eefc 100%)',
         glowA: 'rgba(160, 120, 255, 0.45)',
         glowB: 'rgba(255, 190, 235, 0.4)',
         ink: '#3b1f86',
+        defaultMotif: 'editorial' as ShowcaseMotif,
     },
     mint: {
         background: 'linear-gradient(120deg, #def7ec 0%, #cdeee2 36%, #e2f4f4 70%, #eef6e3 100%)',
         glowA: 'rgba(110, 220, 170, 0.45)',
         glowB: 'rgba(150, 210, 255, 0.4)',
         ink: '#0f5a3f',
+        defaultMotif: 'logistics' as ShowcaseMotif,
     },
     sand: {
         background: 'linear-gradient(120deg, #f7efe2 0%, #efe3d0 38%, #f5ece4 70%, #fbf4ea 100%)',
         glowA: 'rgba(230, 190, 120, 0.45)',
         glowB: 'rgba(240, 170, 150, 0.35)',
         ink: '#5c3b12',
+        defaultMotif: 'blueprint' as ShowcaseMotif,
     },
 } as const;
 
@@ -71,12 +78,15 @@ export interface ShowcaseSlide {
     id: string;
     client: string;
     category: string;
+    year: string;
     headline: string;
     summary: string;
     desktopImage: string;
     mobileImage?: string;
     photo?: ShowcasePhoto;
     theme: (typeof SHOWCASE_THEMES)[ShowcaseTheme];
+    motif: ShowcaseMotif;
+    backdropWord: string;
     accent: string;
     tags: string[];
     metric?: string;
@@ -87,16 +97,21 @@ export interface ShowcaseSlide {
 
 function toSlide(project: Project): ShowcaseSlide {
     const s = project.showcase!;
+    const theme = SHOWCASE_THEMES[s.theme] ?? SHOWCASE_THEMES.lavender;
+    const defaultWord = (project.category.split(',')[0] || project.tags[0] || project.client).trim().toUpperCase();
     return {
         id: project.id,
         client: project.client,
         category: project.category,
+        year: project.year,
         headline: s.headline ?? `${project.title} — ${project.subtitle}`,
         summary: s.summary ?? project.description,
         desktopImage: s.desktopImage ?? project.image,
         mobileImage: s.mobileImage,
         photo: s.photo,
-        theme: SHOWCASE_THEMES[s.theme] ?? SHOWCASE_THEMES.lavender,
+        theme,
+        motif: s.motif ?? theme.defaultMotif,
+        backdropWord: (s.backdropWord ?? defaultWord).toUpperCase(),
         accent: project.color,
         tags: project.tags,
         metric: project.metric,

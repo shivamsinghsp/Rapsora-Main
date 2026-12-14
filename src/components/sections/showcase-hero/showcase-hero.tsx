@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from
 import { cn } from '@/lib/utils';
 import { HERO_SHOWCASE_SETTINGS as SETTINGS, type ShowcaseSlide } from '@/data/hero-showcase';
 import { LaptopMockup, PhoneMockup, SafeImage } from './device-mockups';
+import { HeroBackdropMotif } from './hero-backdrop-motif';
 import styles from './showcase-hero.module.css';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -137,10 +138,24 @@ export function ShowcaseHero({ slides }: ShowcaseHeroProps) {
                     className="absolute inset-0 -z-10"
                     style={{ background: slide.theme.background }}
                 >
-                    <div className="absolute -left-[10%] top-[-20%] h-[70%] w-[50%] rounded-full blur-[110px]" style={{ background: slide.theme.glowA }} />
-                    <div className="absolute -right-[8%] bottom-[-25%] h-[75%] w-[45%] rounded-full blur-[120px]" style={{ background: slide.theme.glowB }} />
+                    <div
+                        className={cn('absolute -left-[10%] top-[-20%] h-[72%] w-[52%] rounded-full blur-[110px]', styles.ambientDrift)}
+                        style={{ background: slide.theme.glowA }}
+                    />
+                    <div
+                        className={cn('absolute -right-[8%] bottom-[-25%] h-[78%] w-[48%] rounded-full blur-[120px]', styles.ambientDrift)}
+                        style={{ background: slide.theme.glowB, animationDelay: '-7s' }}
+                    />
+                    {/* Soft accent depth halo behind the devices & showcase card */}
+                    <div
+                        className="absolute left-[46%] top-[36%] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.14] blur-[120px] lg:left-[64%] lg:top-[50%]"
+                        style={{ background: slide.accent }}
+                    />
                     <div className={cn('absolute inset-0', styles.bands)} />
                     <div className={cn('absolute inset-0', styles.grid)} />
+                    <div className={cn('absolute inset-0', styles.dotMatrix)} />
+                    <div className={cn('absolute inset-0', styles.grain)} />
+                    <HeroBackdropMotif slide={slide} index={index} count={count} />
                 </motion.div>
             </AnimatePresence>
 
