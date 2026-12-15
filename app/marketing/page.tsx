@@ -52,7 +52,7 @@ const VALUE_PROPOSITIONS = [
 
 export default function MarketingOverviewPage() {
   return (
-    <main className="relative bg-background overflow-x-clip text-foreground">
+    <main className="relative overflow-x-clip text-foreground">
       {/* ── 1. ARC GALLERY HERO SECTION ── */}
       <ArcGalleryHero
         images={MARKETING_GALLERY_IMAGES}

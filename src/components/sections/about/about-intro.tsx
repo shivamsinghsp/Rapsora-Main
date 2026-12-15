@@ -1,27 +1,17 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export function AboutIntro() {
     return (
-        <section className="relative w-full pt-16 pb-32 lg:pt-24 lg:pb-48 bg-background overflow-hidden border-t border-foreground/[0.05]">
+        <section className="relative w-full pt-12 pb-24 lg:pt-16 lg:pb-36 overflow-hidden border-t border-foreground/[0.05]">
             <div className="container mx-auto px-6 lg:px-12 xl:px-20 2xl:px-32">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
 
                     {/* Left Column: The Vision Statement */}
                     <div className="lg:col-span-7">
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8 }}
-                            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold tracking-widest uppercase mb-8"
-                        >
-                            <Sparkles className="w-3 h-3" />
-                            ABOUT US
-                        </motion.div>
-
                         <motion.h2
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -34,7 +24,7 @@ export function AboutIntro() {
                     </div>
 
                     {/* Right Column: Detailed Pitch */}
-                    <div className="lg:col-span-5 flex flex-col gap-10 lg:pt-20">
+                    <div className="lg:col-span-5 flex flex-col gap-10 lg:pt-2">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -61,12 +51,15 @@ export function AboutIntro() {
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, delay: 0.5 }}
                         >
-                            <button className="group flex items-center gap-4 text-foreground font-bold tracking-tight hover:text-primary transition-colors duration-300">
+                            <Link
+                                href="/contact"
+                                className="group inline-flex items-center gap-4 text-foreground font-bold tracking-tight hover:text-primary transition-colors duration-300"
+                            >
                                 <span className="text-lg">Let&apos;s craft your edge</span>
                                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground/5 group-hover:bg-primary group-hover:text-white transition-all transform group-hover:rotate-45">
                                     <ArrowRight className="h-5 w-5" />
                                 </div>
-                            </button>
+                            </Link>
                         </motion.div>
                     </div>
                 </div>

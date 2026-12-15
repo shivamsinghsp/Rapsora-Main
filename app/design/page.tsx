@@ -132,7 +132,7 @@ const DESIGN_COMMITMENTS = [
 
 export default function DesignOverviewPage() {
   return (
-    <main className="relative bg-background overflow-x-clip text-foreground">
+    <main className="relative overflow-x-clip text-foreground">
       {/* ── 1. ARC GALLERY HERO SECTION ── */}
       <ArcGalleryHero
         images={DESIGN_GALLERY_IMAGES}

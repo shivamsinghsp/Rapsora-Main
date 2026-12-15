@@ -22,7 +22,7 @@ export function MarketingServicesGrid({
   const services = Object.values(MARKETING_SERVICES);
 
   return (
-    <section id="services" className={cn('py-20 lg:py-32 bg-background relative z-10', className)}>
+    <section id="services" className={cn('py-20 lg:py-32 relative z-10', className)}>
       <div className="container mx-auto px-6 max-w-[1400px]">
         {showHeading && (
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 lg:mb-24 gap-8">

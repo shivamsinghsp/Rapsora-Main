@@ -37,7 +37,7 @@ export function SupportBenefits({
       : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
 
   return (
-    <section id={id} className={cn('py-20 lg:py-32 bg-background relative', className)}>
+    <section id={id} className={cn('py-20 lg:py-32 relative', className)}>
       <div className="container mx-auto px-6 max-w-[1400px]">
         <div className="max-w-3xl mb-14 lg:mb-20">
           <h2 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground leading-[1.1]">

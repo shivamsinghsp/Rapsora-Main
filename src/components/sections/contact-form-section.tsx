@@ -40,7 +40,7 @@ export function ContactFormSection() {
     };
 
     return (
-        <section className="relative w-full bg-background py-20 lg:py-32 overflow-x-clip z-20">
+        <section className="relative w-full py-20 lg:py-32 overflow-x-clip z-20">
             <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16">
                 <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
 
@@ -52,7 +52,7 @@ export function ContactFormSection() {
                         transition={{ duration: 0.8, ease: EASE }}
                         className="w-full lg:w-[35%] flex flex-col items-start lg:sticky lg:top-32 lg:h-fit"
                     >
-                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-foreground/10 mb-8">
+                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-foreground/10 bg-background mb-8">
                             <span className="text-[13px] font-medium text-foreground/60 tracking-tight">Start a conversation</span>
                         </div>
 
@@ -138,7 +138,7 @@ export function ContactFormSection() {
                                                             'px-5 py-2.5 rounded-full text-[14px] font-medium border transition-all duration-200 cursor-pointer',
                                                             isSelected
                                                                 ? 'bg-foreground text-background border-foreground'
-                                                                : 'bg-transparent text-foreground border-foreground/20 hover:border-foreground/50'
+                                                                : 'bg-background text-foreground border-foreground/20 hover:border-foreground/50'
                                                         )}
                                                     >
                                                         {service}
@@ -180,7 +180,7 @@ export function ContactFormSection() {
                                     key="success"
                                     initial={{ opacity: 0, scale: 0.95 }}
                                     animate={{ opacity: 1, scale: 1 }}
-                                    className="w-full min-h-[400px] flex flex-col items-center justify-center border border-foreground/10 rounded-3xl bg-foreground/[0.02]"
+                                    className="w-full min-h-[400px] flex flex-col items-center justify-center border border-foreground/10 rounded-3xl bg-surface"
                                 >
                                     <motion.div
                                         initial={{ scale: 0 }}

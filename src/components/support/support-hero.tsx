@@ -17,7 +17,7 @@ interface SupportHeroProps {
 
 export function SupportHero({ service, visualSlot }: SupportHeroProps) {
   return (
-    <section className="relative w-full pt-24 sm:pt-28 pb-16 sm:pb-24 overflow-hidden bg-background">
+    <section className="relative w-full pt-24 sm:pt-28 pb-16 sm:pb-24 overflow-hidden">
       {/* Oversized background typography watermark */}
       <div className="pointer-events-none absolute top-12 right-0 select-none overflow-hidden opacity-[0.03] dark:opacity-[0.05] z-0">
         <span className="font-heading text-[22vw] font-black leading-none tracking-tighter text-foreground">

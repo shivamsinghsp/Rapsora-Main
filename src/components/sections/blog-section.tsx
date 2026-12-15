@@ -79,7 +79,7 @@ export function BlogSection() {
                         <Magnetic strength={0.2}>
                             <button 
                                 onClick={() => scroll('left')}
-                                className="w-12 h-12 rounded-full border border-foreground/10 hover:border-foreground/30 flex items-center justify-center transition-colors hover:scale-105 active:scale-95 cursor-pointer"
+                                className="w-12 h-12 rounded-full border border-foreground/10 bg-background hover:border-foreground/30 flex items-center justify-center transition-colors hover:scale-105 active:scale-95 cursor-pointer"
                                 aria-label="Scroll left"
                             >
                                 <ArrowLeft className="w-5 h-5 text-foreground/50" />
@@ -88,7 +88,7 @@ export function BlogSection() {
                         <Magnetic strength={0.2}>
                             <button 
                                 onClick={() => scroll('right')}
-                                className="w-12 h-12 rounded-full bg-foreground/5 hover:bg-foreground/10 flex items-center justify-center transition-colors hover:scale-105 active:scale-95 cursor-pointer"
+                                className="w-12 h-12 rounded-full bg-surface border border-foreground/10 hover:bg-surface/90 flex items-center justify-center transition-colors hover:scale-105 active:scale-95 cursor-pointer"
                                 aria-label="Scroll right"
                             >
                                 <ArrowRight className="w-5 h-5 text-foreground" />

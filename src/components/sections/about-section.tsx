@@ -132,7 +132,7 @@ function LogoMarquee() {
 ───────────────────────────────────────────────────────────── */
 export function AboutSection() {
     return (
-        <section className="relative w-full bg-background pt-8 pb-4 lg:pt-16 lg:pb-8 z-10">
+        <section className="relative w-full pt-8 pb-4 lg:pt-16 lg:pb-8 z-10">
             <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 lg:px-24">
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">

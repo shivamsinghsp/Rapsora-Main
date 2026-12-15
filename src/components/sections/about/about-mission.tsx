@@ -25,7 +25,7 @@ const MISSION_HIGHLIGHTS = [
 
 export function AboutMission() {
     return (
-        <section className="relative w-full py-20 lg:py-32 bg-background overflow-hidden border-t border-foreground/[0.06]">
+        <section className="relative w-full py-20 lg:py-32 overflow-hidden border-t border-foreground/[0.06]">
             {/* Background Watermark */}
             <div className="absolute left-4 top-1/2 -translate-y-1/2 select-none pointer-events-none opacity-[0.03] font-heading text-[18vw] font-black leading-none tracking-tighter text-foreground">
                 MISSION
@@ -103,7 +103,7 @@ export function AboutMission() {
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ duration: 0.8, ease: EASE, delay: 0.1 * index }}
-                                    className="group rounded-3xl bg-background border border-foreground/10 p-7 hover:border-primary/40 hover:shadow-lg transition-all duration-300 flex items-start gap-5"
+                                    className="group rounded-3xl bg-surface border border-foreground/10 p-7 hover:border-primary/40 hover:shadow-lg transition-all duration-300 flex items-start gap-5"
                                 >
                                     <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
                                         <Icon className="w-5 h-5" />

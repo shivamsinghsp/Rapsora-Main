@@ -17,7 +17,7 @@ export function SupportOverviewSplit({
   className,
 }: SupportOverviewSplitProps) {
   return (
-    <section className={cn('py-20 lg:py-28 border-b border-border/60 bg-background', className)}>
+    <section className={cn('py-20 lg:py-28 border-b border-border/60', className)}>
       <div className="container mx-auto px-6 max-w-[1400px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Narrative */}

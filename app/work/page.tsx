@@ -35,7 +35,7 @@ export default function WorkPage() {
     }, {} as Record<string, number>);
 
     return (
-        <main className="min-h-screen pt-[120px] bg-background text-foreground overflow-hidden">
+        <main className="min-h-screen pt-[104px] sm:pt-[116px] text-foreground overflow-x-clip">
             <WorkClient works={works} categories={catCounts} />
         </main>
     );

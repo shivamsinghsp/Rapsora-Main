@@ -80,8 +80,8 @@ export function ShowcaseHero({ slides }: ShowcaseHeroProps) {
     const slide = slides[index];
     const multiple = count > 1;
     const paused = !playing || !inView || !tabVisible || (SETTINGS.pauseOnHover && (hovered || focused));
-    const shift = reduceMotion ? 0 : 40;
-    const fade = { duration: reduceMotion ? 0 : 0.6, ease: EASE };
+    const shift = reduceMotion ? 0 : 28;
+    const fade = { duration: reduceMotion ? 0 : 0.35, ease: EASE };
 
     const onKeyDown = (e: KeyboardEvent) => {
         if (!multiple) return;
@@ -112,8 +112,6 @@ export function ShowcaseHero({ slides }: ShowcaseHeroProps) {
             aria-roledescription="carousel"
             aria-label="Featured projects"
             onKeyDown={onKeyDown}
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
             // Keyboard focus pauses autoplay; focus left behind by a mouse click does not.
             onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
             onBlur={(e) => {
@@ -134,7 +132,7 @@ export function ShowcaseHero({ slides }: ShowcaseHeroProps) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: reduceMotion ? 0 : 0.9, ease: 'easeInOut' }}
+                    transition={{ duration: reduceMotion ? 0 : 0.5, ease: 'easeInOut' }}
                     className="absolute inset-0 -z-10"
                     style={{ background: slide.theme.background }}
                 >
@@ -203,7 +201,7 @@ export function ShowcaseHero({ slides }: ShowcaseHeroProps) {
                                     initial={{ opacity: 0, y: 24, rotate: 0 }}
                                     animate={{ opacity: 1, y: 0, rotate: 2 }}
                                     exit={{ opacity: 0, y: 12 }}
-                                    transition={{ ...fade, delay: reduceMotion ? 0 : 0.15 }}
+                                    transition={{ ...fade, delay: reduceMotion ? 0 : 0.06 }}
                                     className="absolute bottom-0 right-0 z-10 w-[36%] max-w-[260px] overflow-hidden rounded-xl bg-white p-1 shadow-[0_24px_40px_-16px_rgba(20,20,40,0.5)] sm:rounded-2xl sm:p-1.5 lg:-right-[2%] lg:w-[34%]"
                                 >
                                     <div className="relative aspect-[4/3] overflow-hidden rounded-lg sm:rounded-xl">
@@ -233,7 +231,7 @@ export function ShowcaseHero({ slides }: ShowcaseHeroProps) {
                                     initial={{ opacity: 0, y: 24 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0 }}
-                                    transition={{ ...fade, delay: reduceMotion ? 0 : 0.1 }}
+                                    transition={{ ...fade, delay: reduceMotion ? 0 : 0.04 }}
                                     className="absolute bottom-0 left-[2%] z-10 w-[17%] max-w-[130px]"
                                 >
                                     <PhoneMockup>
@@ -251,7 +249,11 @@ export function ShowcaseHero({ slides }: ShowcaseHeroProps) {
                     </div>
 
                     {/* ── Card with offset outline frame ── */}
-                    <div className="relative order-2 lg:order-1 lg:pl-8">
+                    <div
+                        className="relative order-2 lg:order-1 lg:pl-8"
+                        onMouseEnter={() => setHovered(true)}
+                        onMouseLeave={() => setHovered(false)}
+                    >
                         <div aria-hidden="true" className="absolute -top-10 bottom-[-2.5rem] left-0 hidden w-[56%] border-2 border-white/90 lg:block" />
 
                         {/* Every card is laid out invisibly in the same cell, so the cell

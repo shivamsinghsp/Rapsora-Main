@@ -25,7 +25,7 @@ const VISION_PILLARS = [
 
 export function AboutVision() {
     return (
-        <section className="relative w-full py-20 lg:py-32 bg-background overflow-hidden border-t border-foreground/[0.06]">
+        <section className="relative w-full py-20 lg:py-32 overflow-hidden border-t border-foreground/[0.06]">
             {/* Background Watermark */}
             <div className="absolute right-4 top-1/2 -translate-y-1/2 select-none pointer-events-none opacity-[0.03] font-heading text-[18vw] font-black leading-none tracking-tighter text-foreground">
                 VISION
@@ -87,7 +87,7 @@ export function AboutVision() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.8, ease: EASE, delay: 0.1 * idx }}
-                                className="group relative rounded-3xl bg-background border border-foreground/10 p-8 hover:border-primary/40 hover:shadow-[0_20px_40px_rgba(144,97,249,0.08)] transition-all duration-500"
+                                className="group relative rounded-3xl bg-surface border border-foreground/10 p-8 hover:border-primary/40 hover:shadow-[0_20px_40px_rgba(144,97,249,0.08)] transition-all duration-500"
                             >
                                 <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-500">
                                     <Icon className="w-6 h-6" />

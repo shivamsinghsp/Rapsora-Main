@@ -12,7 +12,7 @@ export const HERO_SHOWCASE_SETTINGS = {
     /** Advance slides automatically. Visitors can always pause. */
     autoplay: true,
     /** Time each slide stays on screen while playing (ms). */
-    interval: 7000,
+    interval: 3500,
     /** Pause while the pointer is over the hero or a control has focus. */
     pauseOnHover: true,
     /** Hide slides beyond this count (keeps the hero focused). */

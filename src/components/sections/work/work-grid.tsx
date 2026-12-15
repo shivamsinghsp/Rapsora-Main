@@ -17,11 +17,12 @@ export function WorkGrid({ works }: { works: WorkItem[] }) {
                     return (
                         <motion.div
                             key={work._id}
+                            id={`project-${work._id}`}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-10% 0px' }}
                             transition={{ duration: 0.8, ease: EASE, delay: idx % 2 === 0 ? 0 : 0.1 }}
-                            className="group flex flex-col w-full"
+                            className="group flex flex-col w-full scroll-mt-32"
                         >
                             {/* Card Header -> Pills */}
                             <div className="flex flex-wrap items-center gap-2 mb-4">

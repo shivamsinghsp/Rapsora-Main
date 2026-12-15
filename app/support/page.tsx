@@ -118,7 +118,7 @@ const SUPPORT_GUARANTEES = [
 
 export default function SupportOverviewPage() {
   return (
-    <main className="relative bg-background overflow-x-clip text-foreground">
+    <main className="relative overflow-x-clip text-foreground">
       {/* ── 1. ARC GALLERY HERO SECTION ── */}
       <ArcGalleryHero
         images={SUPPORT_GALLERY_IMAGES}

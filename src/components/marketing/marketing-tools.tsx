@@ -22,7 +22,7 @@ export function MarketingTools({
   className,
 }: MarketingToolsProps) {
   return (
-    <section className={cn('py-20 lg:py-28 bg-background relative', className)}>
+    <section className={cn('py-20 lg:py-28 relative', className)}>
       <div className="container mx-auto px-6 max-w-[1400px]">
         <div className="max-w-2xl mb-14 lg:mb-18">
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground leading-[1.15]">

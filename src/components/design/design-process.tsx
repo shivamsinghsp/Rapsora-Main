@@ -23,7 +23,7 @@ export function DesignProcess({
   className,
 }: DesignProcessProps) {
   return (
-    <section id={id} className={cn('py-24 sm:py-32 bg-background relative border-t border-border/60', className)}>
+    <section id={id} className={cn('py-24 sm:py-32 relative border-t border-border/60', className)}>
       <div className="container mx-auto px-6 max-w-[1400px]">
         <div className="max-w-3xl mb-16 sm:mb-20">
           <span className="text-xs font-mono font-bold text-primary tracking-widest uppercase block mb-3">

@@ -5,7 +5,7 @@ import { TestimonialsSection } from '@/components/sections/testimonials-section'
 
 export default function TestimonialsPage() {
     return (
-        <main className="bg-background overflow-hidden">
+        <main className="overflow-hidden">
             {/* Cinematic Hero */}
             <section className="relative min-h-[70vh] flex flex-col items-center justify-center px-6 pt-32 pb-20">
                 <div className="absolute inset-x-0 top-0 h-[50vh] bg-gradient-to-b from-primary/10 via-transparent to-transparent opacity-50 pointer-events-none" />

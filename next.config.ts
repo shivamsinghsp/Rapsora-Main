@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Prevent Windows Turbopack persistent SST cache corruption ("Unable to open static sorted file ... os error 2")
+    turbopackFileSystemCacheForDev: false,
+  },
   images: {
     remotePatterns: [
       {

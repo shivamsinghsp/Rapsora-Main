@@ -32,7 +32,7 @@ export function TeamSection() {
         <section
             ref={sectionRef}
             id="team"
-            className="relative w-full bg-background pt-16 pb-28 sm:pb-36 lg:pt-24 lg:pb-48 overflow-hidden"
+            className="relative w-full pt-16 pb-28 sm:pb-36 lg:pt-24 lg:pb-48 overflow-hidden"
         >
             <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
 

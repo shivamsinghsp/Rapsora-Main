@@ -135,7 +135,7 @@ export function ServicesCluster({
     <section
       aria-label="Services and Capabilities"
       className={cn(
-        "relative w-full bg-background py-20 lg:py-32 px-6 sm:px-10 lg:px-16 overflow-hidden select-none",
+        "relative w-full py-20 lg:py-32 px-6 sm:px-10 lg:px-16 overflow-hidden select-none",
         className
       )}
     >

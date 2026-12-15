@@ -24,7 +24,7 @@ export function Footer() {
     ];
 
     return (
-        <footer className="relative bg-black pt-0 overflow-hidden w-full" aria-label="Site footer">
+        <footer className="relative z-10 bg-black pt-0 overflow-hidden w-full" aria-label="Site footer">
 
             <div className="relative w-full mx-auto max-w-[1920px]">
 

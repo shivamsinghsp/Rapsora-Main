@@ -66,7 +66,7 @@ missing screenshot, a photo without alt text, or two slides with the same
 
 ## Behaviour (for reference)
 
-- Autoplay every `interval` ms (7 s). It pauses on hover, on keyboard focus,
+- Autoplay every `interval` ms (3.5 s). It pauses when hovering the card, on keyboard focus,
   when the hero is off-screen or the tab is hidden, and never starts for
   visitors who prefer reduced motion. The pause button stops it entirely.
 - Arrows at the sides (tablet and up) and next to the dots (phones), ←/→ keys,

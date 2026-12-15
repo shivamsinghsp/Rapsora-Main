@@ -7,7 +7,7 @@ import { Magnetic } from '@/components/shared/magnetic';
 
 export function LetWorkMarquee() {
     return (
-        <section className="relative w-full overflow-hidden bg-primary py-16 lg:py-24 mt-10 lg:mt-20 mb-0 flex flex-col items-center justify-center cursor-pointer group">
+        <section className="relative w-full overflow-hidden bg-primary py-8 sm:py-10 lg:py-12 mt-8 lg:mt-14 mb-0 flex flex-col items-center justify-center cursor-pointer">
             <Link href="/contact" className="w-full relative z-10 flex">
                 <motion.div
                     animate={{ x: ['0%', '-50%'] }}
@@ -20,13 +20,13 @@ export function LetWorkMarquee() {
                     className="flex shrink-0 w-max whitespace-nowrap items-center"
                 >
                     {[...Array(6)].map((_, i) => (
-                        <div key={i} className="flex items-center mx-8">
-                            <span className="text-[60px] lg:text-[100px] xl:text-[140px] font-heading font-medium tracking-tight text-white leading-none group-hover:italic transition-all duration-300">
+                        <div key={i} className="group/item flex items-center mx-5 sm:mx-6">
+                            <span className="text-[34px] sm:text-[48px] lg:text-[64px] xl:text-[76px] font-heading font-medium tracking-tight text-white leading-none group-hover/item:italic transition-all duration-300">
                                 Let&apos;s work together.
                             </span>
                             <Magnetic>
-                                <div className="w-16 h-16 lg:w-24 lg:h-24 xl:w-32 xl:h-32 rounded-full border border-white/20 flex items-center justify-center ml-8 lg:ml-12 hover:bg-white hover:text-primary transition-colors duration-300">
-                                    <ArrowUpRight className="w-8 h-8 lg:w-12 lg:h-12 text-white group-hover:text-primary transition-colors inherit" />
+                                <div className="w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 xl:w-20 xl:h-20 rounded-full border border-white/30 flex items-center justify-center ml-5 sm:ml-6 lg:ml-8 group-hover/item:bg-white group-hover/item:border-white group-hover/item:scale-105 transition-all duration-300">
+                                    <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7 text-white group-hover/item:text-primary transition-colors" />
                                 </div>
                             </Magnetic>
                         </div>

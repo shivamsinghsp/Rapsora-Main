@@ -32,7 +32,7 @@ export default async function BlogPage({
     const standardPosts = posts.slice(3);
 
     return (
-        <main className="min-h-screen pt-24 pb-16 bg-background text-foreground overflow-x-hidden selection:bg-primary/30">
+        <main className="min-h-screen pt-24 pb-16 text-foreground overflow-x-hidden selection:bg-primary/30">
             <BlogHero />
             
             {/* Featured Posts Row (3 items across) */}
