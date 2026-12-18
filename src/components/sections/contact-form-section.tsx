@@ -40,9 +40,9 @@ export function ContactFormSection() {
     };
 
     return (
-        <section className="relative w-full py-20 lg:py-32 overflow-x-clip z-20">
+        <section className="relative w-full py-16 sm:py-20 lg:py-28 border-t border-foreground/[0.06] overflow-x-clip z-20">
             <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16">
-                <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+                <div className="flex flex-col lg:flex-row gap-12 sm:gap-16 lg:gap-24">
 
                     {/* ── Left Column: Heading ── */}
                     <motion.div

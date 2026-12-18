@@ -1,66 +1,112 @@
 'use client';
 
 import Link from 'next/link';
-import { Mail, Phone, MapPin } from 'lucide-react';
-import { Twitter, Linkedin, Instagram,Facebook } from 'lucide-react';
+import { ArrowUp, Mail, Phone, MapPin, Twitter, Linkedin, Instagram, Facebook } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/constants/site';
 import { GooeyCTA } from '@/components/shared/gooey-cta';
 import { Logo } from '@/components/layout/logo';
 import { VisitorCounter } from '@/components/shared/visitor-counter';
 
+const NAV_LINKS = [
+    { name: 'Home', href: '/' },
+    { name: 'About Us', href: '/about' },
+    { name: 'Services', href: '/services' },
+    { name: 'Portfolio', href: '/work' },
+    { name: 'Contact Us', href: '/contact' },
+];
+
 export function Footer() {
     const currentYear = new Date().getFullYear();
 
-    const ANIMATED_UNDERLINE = "relative after:absolute after:-bottom-[2px] after:left-0 after:w-full after:h-[1px] after:bg-current after:origin-bottom-right after:scale-x-0 hover:after:scale-x-100 hover:after:origin-bottom-left after:transition-transform after:duration-300 after:ease-out";
-
+    const ANIMATED_UNDERLINE =
+        'relative after:absolute after:-bottom-[2px] after:left-0 after:w-full after:h-[1px] after:bg-current after:origin-bottom-right after:scale-x-0 hover:after:scale-x-100 hover:after:origin-bottom-left after:transition-transform after:duration-300 after:ease-out';
 
     const socialLinks = [
-        { icon: Linkedin, href: siteConfig.socials?.linkedin || '#', label: 'LinkedIn', colorClass: 'hover:bg-[#0A66C2] active:bg-[#0A66C2] hover:text-white active:text-white' },
-        { icon: Twitter, href: siteConfig.socials?.twitter || '#', label: 'Twitter', colorClass: 'hover:bg-[#1DA1F2] active:bg-[#1DA1F2] hover:text-white active:text-white' },
-        { icon: Instagram, href: siteConfig.socials?.instagram || '#', label: 'Instagram', colorClass: 'hover:bg-gradient-to-tr hover:from-[#f9ce34] hover:via-[#ee2a7b] hover:to-[#6228d7] active:bg-gradient-to-tr active:from-[#f9ce34] active:via-[#ee2a7b] active:to-[#6228d7] hover:text-white active:text-white' },
-        { icon: Facebook, href: siteConfig.socials?.facebook || 'https://facebook.com/rapsora', label: 'Facebook', colorClass: 'hover:bg-[#1877F2] active:bg-[#1877F2] hover:text-white active:text-white' },
-        
+        {
+            icon: Linkedin,
+            href: siteConfig.socials?.linkedin || '#',
+            label: 'LinkedIn',
+            colorClass: 'hover:bg-[#0A66C2] active:bg-[#0A66C2] hover:text-white active:text-white',
+        },
+        {
+            icon: Twitter,
+            href: siteConfig.socials?.twitter || '#',
+            label: 'Twitter',
+            colorClass: 'hover:bg-[#1DA1F2] active:bg-[#1DA1F2] hover:text-white active:text-white',
+        },
+        {
+            icon: Instagram,
+            href: siteConfig.socials?.instagram || '#',
+            label: 'Instagram',
+            colorClass:
+                'hover:bg-gradient-to-tr hover:from-[#f9ce34] hover:via-[#ee2a7b] hover:to-[#6228d7] active:bg-gradient-to-tr active:from-[#f9ce34] active:via-[#ee2a7b] active:to-[#6228d7] hover:text-white active:text-white',
+        },
+        {
+            icon: Facebook,
+            href: siteConfig.socials?.facebook || 'https://facebook.com/rapsora',
+            label: 'Facebook',
+            colorClass: 'hover:bg-[#1877F2] active:bg-[#1877F2] hover:text-white active:text-white',
+        },
     ];
 
-    return (
-        <footer className="relative z-10 bg-black pt-0 overflow-hidden w-full" aria-label="Site footer">
+    const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
 
+    return (
+        <footer className="relative z-10 bg-background pt-11 sm:pt-12 w-full overflow-x-clip" aria-label="Site footer">
             <div className="relative w-full mx-auto max-w-[1920px]">
+                {/* ── Top Right Back-to-Top Tab (unclipped above the dark card) ── */}
+                <div className="absolute top-0 right-4 sm:right-8 lg:right-14 flex items-end -translate-y-[98%] z-20">
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 100 100"
+                        fill="currentColor"
+                        className="w-[24px] h-[24px] sm:w-[28px] sm:h-[28px] text-neutral-950 rotate-180 translate-x-[1px]"
+                    >
+                        <path d="M0 100 C0 44.77 44.77 0 100 0 L0 0 Z" />
+                    </svg>
+
+                    <button
+                        type="button"
+                        onClick={scrollToTop}
+                        className="group bg-neutral-950 h-10 sm:h-11 px-4 sm:px-5 flex items-center gap-2 rounded-t-2xl sm:rounded-t-3xl cursor-pointer hover:bg-neutral-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                        <span className="text-xs sm:text-[13px] font-medium text-white/90 group-hover:text-white whitespace-nowrap">
+                            Back to top
+                        </span>
+                        <ArrowUp className="w-3.5 h-3.5 text-primary transition-transform duration-300 group-hover:-translate-y-0.5" />
+                    </button>
+
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 100 100"
+                        fill="currentColor"
+                        className="w-[24px] h-[24px] sm:w-[28px] sm:h-[28px] text-neutral-950 -rotate-90 -translate-x-[1px]"
+                    >
+                        <path d="M0 100 C0 44.77 44.77 0 100 0 L0 0 Z" />
+                    </svg>
+                </div>
 
                 {/* ── Main Dark Container ── */}
-                <div className="relative bg-black  text-white overflow-hidden rounded-t-[2.5rem] lg:rounded-t-[4rem] md:rounded-tl-none lg:rounded-tl-none min-h-[500px]">
+                <div className="relative bg-neutral-950 text-white overflow-hidden rounded-t-[2rem] sm:rounded-t-[2.75rem] md:rounded-tl-none">
+                    {/* Subtle Ambient Top Glow */}
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,rgba(144,97,249,0.14)_0%,transparent_65%)]"
+                    />
 
-                    {/* ── Top Right Decorative Tab ── */}
-                    <div className="absolute top-0 right-4 lg:right-12 flex items-end -translate-y-[99%] z-20">
-                        {/* Inverse corner connecting tab to left */}
-                        <svg viewBox="0 0 100 100" fill="currentColor" className="w-[32px] h-[32px] text-black  rotate-180 translate-x-[1px]">
-                            <path d="M0 100 C0 44.77 44.77 0 100 0 L0 0 Z" />
-                        </svg>
-
-                        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="bg-black  h-12 px-6 flex items-center justify-center rounded-t-3xl cursor-pointer hover:bg-black/90  transition-colors">
-                            <span className="text-[13px] font-medium text-white whitespace-nowrap">
-                                Sh*t I&apos;ve gone too far, send me back up 👆
-                            </span>
-                        </button>
-
-                        {/* Inverse corner connecting tab to right */}
-                        <svg viewBox="0 0 100 100" fill="currentColor" className="w-[32px] h-[32px] text-black  -rotate-90 -translate-x-[1px]">
-                            <path d="M0 100 C0 44.77 44.77 0 100 0 L0 0 Z" />
-                        </svg>
-                    </div>
-
-                    {/* ── Top Left Cutout (Social Pill) ── */}
-                    {/* Replicates the 'Shape' style floating fixed block on the left by 'cutting out' the footer background. */}
-                    <div className="absolute top-0 left-0 bg-background rounded-br-[35px] lg:rounded-br-[50px] w-[70px] lg:w-[100px] hidden md:flex flex-col items-center py-6 gap-4 z-10">
-                        {socialLinks.map(link => (
+                    {/* ── Top Left Cutout (Desktop Social Pill) ── */}
+                    <div className="absolute -top-[1px] -left-[1px] bg-background rounded-br-[32px] lg:rounded-br-[42px] w-[72px] lg:w-[88px] hidden md:flex flex-col items-center py-5 gap-3.5 z-10">
+                        {socialLinks.map((link) => (
                             <a
                                 key={link.label}
                                 href={link.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={cn(
-                                    "w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300",
+                                    'w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 shadow-sm',
                                     link.colorClass
                                 )}
                                 aria-label={link.label}
@@ -70,79 +116,125 @@ export function Footer() {
                             </a>
                         ))}
 
-                        {/* INVERSE CORNER: Blends cutout bottom edge to footer left vertical edge */}
-                        <svg viewBox="0 0 100 100" fill="currentColor" className="absolute -bottom-[35px] lg:-bottom-[50px] left-0 w-[35px] h-[35px] lg:w-[50px] lg:h-[50px] text-background -translate-y-[1px]">
+                        {/* Inverse corner blending bottom cutout edge */}
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 100 100"
+                            fill="currentColor"
+                            className="absolute -bottom-[32px] lg:-bottom-[42px] left-0 w-[32px] h-[32px] lg:w-[42px] lg:h-[42px] text-background -translate-y-[1px]"
+                        >
                             <path d="M0 100 C0 44.77 44.77 0 100 0 L0 0 Z" />
                         </svg>
-                        {/* INVERSE CORNER: Blends cutout right edge to footer top horizontal edge */}
-                        <svg viewBox="0 0 100 100" fill="currentColor" className="absolute top-0 -right-[35px] lg:-right-[50px] w-[35px] h-[35px] lg:w-[50px] lg:h-[50px] text-background -translate-x-[1px]">
+                        {/* Inverse corner blending right cutout edge */}
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 100 100"
+                            fill="currentColor"
+                            className="absolute top-0 -right-[32px] lg:-right-[42px] w-[32px] h-[32px] lg:w-[42px] lg:h-[42px] text-background -translate-x-[1px]"
+                        >
                             <path d="M0 100 C0 44.77 44.77 0 100 0 L0 0 Z" />
                         </svg>
                     </div>
 
-
                     {/* ── Grid Content ── */}
-                    <div className="px-6 sm:px-12 lg:px-24 pt-12 lg:pt-32 pb-16 lg:pb-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 max-w-[1400px] mx-auto ml-0 md:ml-12 lg:ml-28">
-
+                    <div className="relative z-10 px-6 sm:px-10 md:pl-24 md:pr-10 lg:pl-32 lg:pr-16 pt-10 sm:pt-12 lg:pt-16 pb-8 lg:pb-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 max-w-[1440px] mx-auto">
                         {/* Column 1: CTA */}
-                        <div className="lg:col-span-5 flex flex-col items-start pr-8">
-                            <h2 className="font-heading text-4xl sm:text-5xl lg:text-7xl font-medium tracking-tight leading-[1.05] mb-8 lg:mb-10 text-white">
-                                Do you like<br />what you see?
+                        <div className="md:col-span-2 lg:col-span-5 flex flex-col items-start">
+                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.08] mb-3 text-white">
+                                Do you like
+                                <br />
+                                what you see?
                             </h2>
+                            <p className="text-sm sm:text-[15px] text-white/55 max-w-sm leading-relaxed mb-6">
+                                Let&apos;s build fast, scalable websites, apps, and digital growth systems tailored to your business.
+                            </p>
 
-                            <GooeyCTA className="mb-6" />
+                            <GooeyCTA className="mb-2" />
 
-                            {/* <div className="mt-10">
-                                <p className="text-[13px] text-white/50 font-medium tracking-wide">5.0 from 69 reviews</p>
-                                <div className="flex items-center gap-2 mt-2">
-                                    <span className="font-bold text-lg tracking-tighter text-[#4285F4]">G</span>
-                                    <div className="flex gap-0.5 text-[#FABB05]">
-                                        <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                                        <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                                        <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                                        <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                                        <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                                    </div>
-                                </div>
-                            </div> */}
+                            {/* Mobile Social Row (matches desktop left pill) */}
+                            <div className="flex md:hidden items-center gap-3 mt-5">
+                                {socialLinks.map((link) => (
+                                    <a
+                                        key={`mobile-${link.label}`}
+                                        href={link.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={cn(
+                                            'w-9 h-9 rounded-full bg-white/10 border border-white/15 text-white flex items-center justify-center transition-all duration-300',
+                                            link.colorClass
+                                        )}
+                                        aria-label={link.label}
+                                        data-cursor-ignore="true"
+                                    >
+                                        <link.icon className="w-4 h-4" />
+                                    </a>
+                                ))}
+                            </div>
                         </div>
 
                         {/* Column 2: Navigation */}
                         <div className="lg:col-span-3">
-                            <h3 className="text-[15px] font-medium text-white/50 mb-6">Navigation</h3>
-                            <ul className="space-y-3.5">
-                                {[
-                                    { name: 'Home', href: '/' },
-                                    { name: 'About Us', href: '/about' },
-                                    { name: 'Services', href: '/services' },
-                                    { name: 'Portfolio', href: '/work' },
-                                    { name: 'Contact Us', href: '/contact' }
-                                ].map(item => (
+                            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45 mb-4 sm:mb-5">
+                                Navigation
+                            </h3>
+                            <ul className="space-y-3">
+                                {NAV_LINKS.map((item) => (
                                     <li key={item.name}>
-                                        <Link href={item.href} className={cn("inline-block text-[17px] font-medium text-white hover:text-primary transition-colors", ANIMATED_UNDERLINE)}>{item.name}</Link>
+                                        <Link
+                                            href={item.href}
+                                            className={cn(
+                                                'inline-block text-[15px] sm:text-base font-medium text-white/90 hover:text-primary transition-colors',
+                                                ANIMATED_UNDERLINE
+                                            )}
+                                        >
+                                            {item.name}
+                                        </Link>
                                     </li>
                                 ))}
                             </ul>
                         </div>
 
                         {/* Column 3: Contact */}
-                        <div className="lg:col-span-4">
-                            <h3 className="text-[15px] font-medium text-white/50 mb-6">Get in touch</h3>
-                            <div className="space-y-6">
-                                <a href={`tel:${siteConfig.phone?.replace(/\s/g, '') || '+918858743254'}`} className={cn("flex items-center gap-4 text-[17px] font-medium text-white hover:text-primary transition-colors group w-fit", ANIMATED_UNDERLINE)}>
-                                    <Phone className="h-4 w-4 text-white/60 group-hover:text-primary transition-colors" />
-                                    {siteConfig.phone || '+91 8858743254'}
-                                </a>
-                                <a href={`mailto:${siteConfig.email}`} className={cn("flex items-center gap-4 text-[17px] font-medium text-white hover:text-primary transition-colors group w-fit", ANIMATED_UNDERLINE)}>
-                                    <Mail className="h-4 w-4 text-white/60 group-hover:text-primary transition-colors" />
-                                    {siteConfig.email || 'info@rapsora.com'}
+                        <div className="lg:col-span-4 min-w-0">
+                            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45 mb-4 sm:mb-5">
+                                Get in touch
+                            </h3>
+                            <div className="space-y-4">
+                                <a
+                                    href={`tel:${siteConfig.phone?.replace(/\s/g, '') || '+918858743254'}`}
+                                    className={cn(
+                                        'flex items-center gap-3 text-[15px] sm:text-base font-medium text-white/90 hover:text-primary transition-colors group w-fit',
+                                        ANIMATED_UNDERLINE
+                                    )}
+                                >
+                                    <Phone className="h-4 w-4 text-primary/80 group-hover:text-primary transition-colors shrink-0" />
+                                    <span>{siteConfig.phone || '+91 8858743254'}</span>
                                 </a>
 
-                                <Link href="/contact#studio-map" className={cn("flex gap-4 pt-2 text-[17px] font-medium leading-[1.6] text-white/90 hover:text-primary transition-colors group w-fit", ANIMATED_UNDERLINE)}>
-                                    <MapPin className="h-4 w-4 text-white/60 group-hover:text-primary transition-colors shrink-0 mt-1" />
+                                <a
+                                    href={`mailto:${siteConfig.email}`}
+                                    className={cn(
+                                        'flex items-center gap-3 text-[15px] sm:text-base font-medium text-white/90 hover:text-primary transition-colors group w-fit break-all',
+                                        ANIMATED_UNDERLINE
+                                    )}
+                                >
+                                    <Mail className="h-4 w-4 text-primary/80 group-hover:text-primary transition-colors shrink-0" />
+                                    <span>{siteConfig.email || 'info@rapsora.com'}</span>
+                                </a>
+
+                                <Link
+                                    href="/contact#studio-map"
+                                    className={cn(
+                                        'flex items-start gap-3 pt-1 text-[14px] sm:text-[15px] font-medium leading-[1.6] text-white/75 hover:text-primary transition-colors group w-fit',
+                                        ANIMATED_UNDERLINE
+                                    )}
+                                >
+                                    <MapPin className="h-4 w-4 text-primary/80 group-hover:text-primary transition-colors shrink-0 mt-1" />
                                     <address className="not-italic">
-                                        Office No.1, 3rd Floor, 17/5, <br />
-                                        Mall Rd, Roland Tower, Patkapur, <br />
+                                        Office No.1, 3rd Floor, 17/5,
+                                        <br />
+                                        Mall Rd, Roland Tower, Patkapur,
+                                        <br />
                                         Kanpur, UP - 208001, India
                                     </address>
                                 </Link>
@@ -150,47 +242,44 @@ export function Footer() {
                         </div>
                     </div>
 
-                    {/* ── Massive Typography ── */}
-                    <div className="w-full relative pb-8 border-b border-white/10 mb-8 overflow-hidden">
-                        <h2
-                            className="font-heading uppercase font-medium tracking-tight text-center text-white mix-blend-plus-lighter opacity-90 pb-8"
-                            style={{ fontSize: 'clamp(2.2rem, 13vw, 20rem)', lineHeight: '0.85' }}
-                        >
-                            Built for Growth
-                        </h2>
+                    {/* ── Compact Single-Line Editorial Wordmark ── */}
+                    <div className="relative z-10 w-full px-6 sm:px-10 md:pl-24 md:pr-10 lg:pl-32 lg:pr-16 max-w-[1440px] mx-auto">
+                        <div className="border-t border-white/10 pt-5 pb-5 sm:pt-6 sm:pb-6 overflow-hidden">
+                            <h2
+                                className="font-heading uppercase font-bold tracking-[-0.03em] text-center bg-gradient-to-b from-white via-white/90 to-white/30 bg-clip-text text-transparent select-none whitespace-nowrap"
+                                style={{ fontSize: 'clamp(1.5rem, 6.5vw, 5.5rem)', lineHeight: '1' }}
+                            >
+                                Built for Growth
+                            </h2>
+                        </div>
                     </div>
 
-                    {/* ── Sub Footer (Single Line on Desktop) ── */}
-                    <div className="px-8 lg:px-16 pb-12 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-6 text-[14px] text-white/50 font-medium max-w-7xl mx-auto">
-                        <div className="flex items-center gap-6">
-                            <Logo variant="white" className="scale-[0.85] origin-left" />
-                            <span className="hidden xl:inline">© Rapsora Technologies Pvt. Ltd. {currentYear}</span>
-                        </div>
+                    {/* ── Sub Footer ── */}
+                    <div className="relative z-10 px-6 sm:px-10 md:pl-24 md:pr-10 lg:pl-32 lg:pr-16 max-w-[1440px] mx-auto">
+                        <div className="border-t border-white/10 py-5 sm:py-6 flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between gap-4 text-[13px] text-white/50 font-medium">
+                            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                                <Logo variant="white" className="scale-[0.82] origin-left" />
+                                <span>© Rapsora Technologies Pvt. Ltd. {currentYear}</span>
+                            </div>
 
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                            <span className="xl:hidden">© Rapsora Technologies Pvt. Ltd. {currentYear}</span>
-                            <VisitorCounter />
-                          
-
-                            <div className="hidden xl:flex items-center gap-x-6">
-                                
-                                <span className="text-white/20">|</span>
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <VisitorCounter />
+                                <span className="hidden sm:inline text-white/20" aria-hidden="true">
+                                    |
+                                </span>
                                 <span>All Rights Reserved</span>
-                                <span className="text-white/20">|</span>
-                                <Link href="/privacy" className={cn("inline-block hover:text-white transition-colors", ANIMATED_UNDERLINE)}>Privacy Policy</Link>
+                                <span className="text-white/20" aria-hidden="true">
+                                    |
+                                </span>
+                                <Link
+                                    href="/privacy"
+                                    className={cn('inline-block hover:text-white transition-colors', ANIMATED_UNDERLINE)}
+                                >
+                                    Privacy Policy
+                                </Link>
                             </div>
                         </div>
-
-                        {/* Mobile stack for the rest of links */}
-                        <div className="flex xl:hidden flex-wrap items-center gap-x-6 gap-y-3">
-                           
-                            <span className="hidden sm:inline text-white/20">|</span>
-                            <span>All Rights Reserved</span>
-                            <span className="hidden sm:inline text-white/20">|</span>
-                            <Link href="/privacy" className={cn("inline-block hover:text-white transition-colors", ANIMATED_UNDERLINE)}>Privacy Policy</Link>
-                        </div>
                     </div>
-
                 </div>
             </div>
         </footer>

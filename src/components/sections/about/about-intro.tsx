@@ -33,7 +33,7 @@ export function AboutIntro() {
                             className="flex flex-col gap-6"
                         >
                             <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed font-semibold">
-                                Rapsora Technologies is a high-performance technology partner specializing in <span className="text-foreground relative after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:bg-primary/40">scalable development</span>, <span className="text-foreground relative after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:bg-primary/40">AI-driven solutions</span>,<span className="text-foreground relative after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:bg-primary/40"> enterprise systems</span> and <span className="text-foreground relative after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:bg-primary/40">Digital Growth</span>.
+                                Rapsora Technologies is a high-performance technology partner specializing in <span className="text-foreground relative after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:bg-primary/40">scalable development</span>, <span className="text-foreground relative after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:bg-primary/40">AI-driven solutions</span>, <span className="text-foreground relative after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:bg-primary/40">enterprise systems</span> and <span className="text-foreground relative after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:bg-primary/40">Digital Growth</span>.
                             </p>
 
                             <p className="text-base lg:text-lg text-muted-foreground/80 leading-relaxed font-medium">
@@ -66,8 +66,8 @@ export function AboutIntro() {
             </div>
 
             {/* Ambient Background Accents */}
-            <div className="absolute top-0 right-[-10%] w-[500px] h-[500px] bg-primary/2 rounded-full blur-[120px] pointer-events-none -prevents-none" />
-            <div className="absolute bottom-0 left-[-10%] w-[600px] h-[600px] bg-primary/2 rounded-full blur-[150px] pointer-events-none -prevents-none" />
+            <div className="absolute top-0 right-[-10%] w-[500px] h-[500px] bg-primary/2 rounded-full blur-[120px] pointer-events-none" />
+            <div className="absolute bottom-0 left-[-10%] w-[600px] h-[600px] bg-primary/2 rounded-full blur-[150px] pointer-events-none" />
         </section>
     );
 }

@@ -87,10 +87,10 @@ export default function WebDevelopmentPage() {
     <main className="relative bg-background overflow-x-clip text-foreground">
       {/* ── 1. PANORAMIC SPREAD HERO (WEB DEVELOPMENT THEME) ── */}
       <PanoramicSpreadHero
-        eyebrow="WEB DEVELOPMENT"
+        eyebrow="WEB & E-COMMERCE DEVELOPMENT"
         title="Building Digital Experiences."
         titleHighlight="Engineered for Growth."
-        description="From intuitive user interfaces to powerful backend architectures, I build modern, responsive, and scalable web applications that turn ideas into functional digital experiences."
+        description="From intuitive user interfaces to powerful backend architectures and high-converting storefronts, we build modern, responsive, and scalable web applications engineered for measurable growth."
         primaryCTA={{
           text: 'Start your project',
           href: '/contact',

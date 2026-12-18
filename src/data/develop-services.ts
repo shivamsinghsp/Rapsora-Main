@@ -1499,6 +1499,1082 @@ export async function evaluateLeadScore(contactId: string) {
       { step: '04', title: 'Team Rollout & Velocity Optimization', desc: 'Conducting sales team onboarding, establishing live dashboards, and tuning ML models.' },
     ],
   },
+
+  'custom-software-development': {
+    id: 'custom-software-development',
+    slug: 'custom-software-development',
+    aliases: ['custom software', 'custom-software', 'custom software development', 'bespoke software'],
+    number: '12',
+    name: 'Custom Software Development',
+    eyebrow: 'CUSTOM SOFTWARE ENGINEERING',
+    title: 'Bespoke Software Systems.',
+    titleHighlight: 'Built Around Your Operations.',
+    description:
+      'End-to-end custom software engineered around your exact workflows, security requirements, and scale targets—from greenfield core platforms to mission-critical legacy modernization.',
+    primaryCTA: {
+      text: 'Scope custom software',
+      href: '/contact',
+    },
+    secondaryCTA: {
+      text: 'Inspect system architecture',
+      href: '#architecture',
+    },
+    cards: [
+      {
+        id: 'domain-architecture',
+        title: 'Domain-Driven Core Architecture',
+        category: 'System Design',
+        imageSrc: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Clean TypeScript application source code structured in a domain-driven editor',
+        techTags: ['Domain Driven', 'TypeScript', 'Clean Core'],
+      },
+      {
+        id: 'bespoke-workflows',
+        title: 'Tailored Business Logic Engines',
+        category: 'Workflow Automation',
+        imageSrc: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Software engineer workstation developing bespoke business workflow modules',
+        techTags: ['Rule Engines', 'State Machines', 'Audit Logs'],
+      },
+      {
+        id: 'distributed-services',
+        title: 'Modular Microservices & Workers',
+        category: 'Backend Engineering',
+        imageSrc: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80',
+        alt: 'High-availability server infrastructure powering distributed custom microservices',
+        techTags: ['Node.js / Go', 'Event Queues', 'Worker Pools'],
+      },
+      {
+        id: 'relational-storage',
+        title: 'High-Integrity Data Modeling',
+        category: 'Database Systems',
+        imageSrc: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Relational database architecture ensuring strict transactional integrity',
+        techTags: ['PostgreSQL', 'ACID Txns', 'Read Replicas'],
+      },
+      {
+        id: 'legacy-modernization',
+        title: 'Legacy Platform Modernization',
+        category: 'Refactoring & Migration',
+        imageSrc: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Analyzing legacy code metrics and migrating monolithic workloads cleanly',
+        techTags: ['Zero-Downtime', 'Data Migration', 'Modular Rewrite'],
+      },
+      {
+        id: 'automated-testing',
+        title: 'Automated QA & CI Validation',
+        category: 'Reliability Engineering',
+        imageSrc: 'https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Continuous integration pipeline running automated test suites on every commit',
+        techTags: ['Playwright', 'Vitest', 'GitHub Actions'],
+      },
+      {
+        id: 'executive-telemetry',
+        title: 'Operational Intelligence Dashboards',
+        category: 'Custom Analytics',
+        imageSrc: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Custom operations software dashboard displaying live throughput metrics',
+        techTags: ['Live KPIs', 'Role Access', 'CSV / PDF Export'],
+      },
+      {
+        id: 'cryptographic-guard',
+        title: 'Compliance & Access Governance',
+        category: 'Security Controls',
+        imageSrc: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Encrypted data streams and fine-grained security governance rules',
+        techTags: ['RBAC / SSO', 'Field Encryption', 'SOC2 Audit Trail'],
+      },
+    ],
+    metrics: [
+      { value: '100%', label: 'IP Ownership', desc: 'Clean, documented codebase owned completely by your company' },
+      { value: '99.99%', label: 'System Uptime', desc: 'Fault-tolerant architecture built for mission-critical loads' },
+      { value: '3.2x', label: 'Process Velocity', desc: 'Automating manual bottlenecks into deterministic workflows' },
+      { value: '<80ms', label: 'API Latency', desc: 'Indexed queries and edge-cached responses across regions' },
+    ],
+    pillars: [
+      {
+        number: '01',
+        tag: 'SYSTEM ARCHITECTURE',
+        title: 'Tailored to Exact Domain Rules',
+        iconName: 'Code2',
+        desc: 'Unlike rigid off-the-shelf tools, every entity, permission boundary, and automation hook is modeled specifically around how your business operates.',
+        specs: ['Domain Modeling', 'Modular Monolith / Services', 'Full Documentation'],
+      },
+      {
+        number: '02',
+        tag: 'DATA & PERFORMANCE',
+        title: 'ACID-Compliant Scalable Backends',
+        iconName: 'Database',
+        desc: 'High-concurrency PostgreSQL schemas, Redis caching tiers, and asynchronous job queues engineered to process heavy workloads without locking.',
+        specs: ['PostgreSQL & Prisma', 'BullMQ / Redis', 'Automated Backups'],
+      },
+      {
+        number: '03',
+        tag: 'SECURITY BY DESIGN',
+        title: 'Role-Based Access & Auditability',
+        iconName: 'ShieldCheck',
+        desc: 'Strict tenant isolation, SSO integration, encrypted payloads, and immutable audit logs embedded directly into the application layer.',
+        specs: ['OAuth2 / SAML', 'Immutable Audit Trail', 'OWASP Hardened'],
+      },
+      {
+        number: '04',
+        tag: 'FUTURE EXTENSIBILITY',
+        title: 'Automated Testing & CI/CD Handover',
+        iconName: 'Cpu',
+        desc: 'Type-safe contracts, automated regression suites, and containerized deployments ensure your internal team can extend the platform effortlessly.',
+        specs: ['Docker & IaC', 'E2E Test Suite', 'Clean Code Handover'],
+      },
+    ],
+    codeSnippet: {
+      filename: 'src/core/workflows/approval-engine.ts',
+      language: 'typescript',
+      code: `// Deterministic Custom Workflow Transition with Immutable Audit Log
+export async function executeWorkflowTransition({
+  entityId,
+  actorId,
+  nextState,
+}: TransitionInput) {
+  return db.$transaction(async (tx) => {
+    const current = await tx.workflowItem.findUniqueOrThrow({ where: { id: entityId } });
+    assertAllowedTransition(current.state, nextState, actorId);
+
+    const updated = await tx.workflowItem.update({
+      where: { id: entityId },
+      data: { state: nextState, updatedAt: new Date() },
+    });
+
+    await tx.auditLog.create({
+      data: { entityId, actorId, from: current.state, to: nextState },
+    });
+
+    return updated;
+  });
+}`,
+    },
+    pipeline: [
+      { step: '01', title: 'Operational & Domain Discovery', desc: 'Mapping bottlenecks, stakeholder roles, and legacy constraints into clear specs.' },
+      { step: '02', title: 'Architecture & Schema Blueprint', desc: 'Designing database schemas, API contracts, and modular UI wireframes.' },
+      { step: '03', title: 'Iterative Sprint Engineering', desc: 'Delivering tested milestones bi-weekly with continuous staging previews.' },
+      { step: '04', title: 'Deployment, Training & Handover', desc: 'Production launch, documentation delivery, and post-release SLA support.' },
+    ],
+  },
+
+  'wordpress-woocommerce': {
+    id: 'wordpress-woocommerce',
+    slug: 'wordpress-woocommerce',
+    aliases: ['wordpress', 'woocommerce', 'wordpress-woocommerce', 'wordpress & woocommerce development'],
+    number: '13',
+    name: 'WordPress & WooCommerce Development',
+    eyebrow: 'WORDPRESS & WOOCOMMERCE',
+    title: 'Fast WordPress & WooCommerce.',
+    titleHighlight: 'Custom Themes & Plugins.',
+    description:
+      'Bespoke WordPress websites and high-converting WooCommerce stores built with lightweight custom Gutenberg blocks, clean PHP/REST integrations, and sub-second caching—never bloated templates.',
+    primaryCTA: {
+      text: 'Build your WordPress site',
+      href: '/contact',
+    },
+    secondaryCTA: {
+      text: 'Explore WordPress architecture',
+      href: '#architecture',
+    },
+    cards: [
+      {
+        id: 'custom-gutenberg',
+        title: 'Custom Gutenberg Block Themes',
+        category: 'WordPress Engineering',
+        imageSrc: 'https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Clean custom WordPress editorial block theme layout on desktop display',
+        techTags: ['Block Themes', 'ACF Pro', 'Zero Bloat'],
+      },
+      {
+        id: 'woocommerce-checkout',
+        title: 'High-Converting WooCommerce Stores',
+        category: 'Digital Storefronts',
+        imageSrc: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80',
+        alt: 'WooCommerce online store product page and streamlined payment checkout',
+        techTags: ['WooCommerce', 'Razorpay / Stripe', '1-Click Checkout'],
+      },
+      {
+        id: 'plugin-engineering',
+        title: 'Custom Plugin & Hook Development',
+        category: 'PHP & REST API',
+        imageSrc: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Custom WordPress plugin PHP code structured cleanly in an IDE',
+        techTags: ['Custom Plugins', 'WP REST API', 'Webhooks'],
+      },
+      {
+        id: 'headless-wordpress',
+        title: 'Headless WordPress + Next.js',
+        category: 'Hybrid Architecture',
+        imageSrc: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Editorial WordPress CMS paired with a modern high-speed frontend',
+        techTags: ['WPGraphQL', 'Next.js ISR', 'Edge CDN'],
+      },
+      {
+        id: 'store-analytics',
+        title: 'Storefront Revenue & Funnel Tracking',
+        category: 'CRO & Telemetry',
+        imageSrc: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
+        alt: 'WooCommerce sales analytics and order conversion dashboards',
+        techTags: ['GA4 Enhanced', 'Cart Recovery', 'Subscriptions'],
+      },
+      {
+        id: 'core-web-vitals',
+        title: 'Sub-Second Speed & Redis Cache',
+        category: 'Performance Tuning',
+        imageSrc: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Responsive fast-loading WordPress design layout optimized for Core Web Vitals',
+        techTags: ['Object Cache', 'Cloudflare CDN', '95+ PageSpeed'],
+      },
+      {
+        id: 'hardened-wp',
+        title: 'WordPress Hardening & Malware Shield',
+        category: 'Platform Security',
+        imageSrc: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Enterprise security shield protecting WordPress admin and checkout routes',
+        techTags: ['WAF Rules', '2FA Admin', 'Automated Backups'],
+      },
+      {
+        id: 'erp-inventory-sync',
+        title: 'CRM, Shipping & ERP Sync',
+        category: 'Store Integrations',
+        imageSrc: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Automated WooCommerce inventory and order sync with external CRM systems',
+        techTags: ['Shiprocket / DHL', 'HubSpot Sync', 'GST Invoicing'],
+      },
+    ],
+    metrics: [
+      { value: '<1.0s', label: 'Page Load Time', desc: 'Lightweight block themes with Redis object caching and CDN' },
+      { value: '95+', label: 'Mobile Core Vitals', desc: 'Zero bloated page builders slowing down conversion' },
+      { value: '99.9%', label: 'Store Availability', desc: 'Isolated staging tests before any plugin or core update' },
+      { value: '100%', label: 'Easy Content Control', desc: 'Intuitive CMS fields so your team updates pages effortlessly' },
+    ],
+    pillars: [
+      {
+        number: '01',
+        tag: 'CUSTOM THEMING',
+        title: 'Lightweight Custom Block Architecture',
+        iconName: 'Layers',
+        desc: 'We craft bespoke Gutenberg blocks and clean ACF layouts matched pixel-for-pixel to your brand—eliminating heavy drag-and-drop bloat.',
+        specs: ['Custom Gutenberg Blocks', 'ACF Pro Schemas', 'Responsive Grid'],
+      },
+      {
+        number: '02',
+        tag: 'WOOCOMMERCE ENGINEERING',
+        title: 'Conversion-Tuned Checkout & Catalogs',
+        iconName: 'ShoppingCart',
+        desc: 'Fast faceted product filtering, Razorpay/Stripe/UPI payment flows, subscription billing, and automated shipping label sync.',
+        specs: ['High-SKU Performance', 'Subscriptions & Bundles', 'Multi-Currency'],
+      },
+      {
+        number: '03',
+        tag: 'SPEED & SEO',
+        title: 'Technical SEO & Edge Caching',
+        iconName: 'Zap',
+        desc: 'Clean semantic markup, JSON-LD product schema, WebP media pipelines, and Redis/Cloudflare caching engineered to rank and convert.',
+        specs: ['JSON-LD Schema', 'Redis Object Cache', 'Cloudflare APO'],
+      },
+      {
+        number: '04',
+        tag: 'SECURITY & OPS',
+        title: 'Zero-Vulnerability Maintenance',
+        iconName: 'ShieldCheck',
+        desc: 'Hardened wp-admin endpoints, staged plugin testing, daily off-site backups, and active firewall rules keeping your store locked down.',
+        specs: ['WAF & Rate Limits', 'Daily Offsite Backups', 'Staging Sandbox'],
+      },
+    ],
+    codeSnippet: {
+      filename: 'wp-content/plugins/rapsora-core/includes/checkout-sync.php',
+      language: 'php',
+      code: `<?php
+// Sync Completed WooCommerce Orders to ERP & Trigger Instant Webhook
+add_action('woocommerce_order_status_processing', function (int $order_id) {
+    $order = wc_get_order($order_id);
+    if (!$order || $order->get_meta('_rapsora_erp_synced')) {
+        return;
+    }
+
+    $payload = [
+        'order_id' => $order->get_id(),
+        'total'    => (float) $order->get_total(),
+        'currency' => $order->get_currency(),
+        'items'    => array_map(fn($item) => [
+            'sku' => $item->get_product()?->get_sku(),
+            'qty' => $item->get_quantity(),
+        ], $order->get_items()),
+    ];
+
+    dispatch_verified_webhook('/erp/orders', $payload);
+    $order->update_meta_data('_rapsora_erp_synced', '1');
+    $order->save();
+});`,
+    },
+    pipeline: [
+      { step: '01', title: 'Sitemap, UX & Plugin Audit', desc: 'Defining content models, product taxonomies, and clean plugin strategy.' },
+      { step: '02', title: 'Custom Theme & Woo Build', desc: 'Coding lightweight Gutenberg blocks, checkout flows, and payment hooks.' },
+      { step: '03', title: 'Speed, Schema & Security Pass', desc: 'Configuring Redis caching, SEO metadata, and WAF hardening.' },
+      { step: '04', title: 'Launch & Team Training', desc: 'Zero-downtime DNS cutover plus a custom editing guide for your team.' },
+    ],
+  },
+
+  'saas-mvp-development': {
+    id: 'saas-mvp-development',
+    slug: 'saas-mvp-development',
+    aliases: ['saas', 'mvp', 'saas-mvp', 'saas-mvp-development', 'saas & mvp development'],
+    number: '14',
+    name: 'SaaS & MVP Development',
+    eyebrow: 'SAAS & STARTUP MVPS',
+    title: 'Launch-Ready SaaS & MVPs.',
+    titleHighlight: 'Built to Validate & Scale.',
+    description:
+      'From focused startup MVPs shipped in weeks to multi-tenant SaaS platforms with subscription billing, role-based workspaces, and real-time analytics ready for enterprise customers.',
+    primaryCTA: {
+      text: 'Launch your SaaS / MVP',
+      href: '/contact',
+    },
+    secondaryCTA: {
+      text: 'Explore SaaS architecture',
+      href: '#architecture',
+    },
+    cards: [
+      {
+        id: 'saas-analytics-ui',
+        title: 'Multi-Tenant SaaS Workspaces',
+        category: 'Product Engineering',
+        imageSrc: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Multi-tenant SaaS analytics dashboard tracking user retention and subscription KPIs',
+        techTags: ['Multi-Tenant', 'Org Workspaces', 'Next.js 16'],
+      },
+      {
+        id: 'subscription-billing',
+        title: 'Stripe Subscriptions & Metering',
+        category: 'Monetization Engine',
+        imageSrc: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80',
+        alt: 'SaaS billing portal displaying tiered subscription plans and instant upgrades',
+        techTags: ['Stripe Billing', 'Usage Metering', 'Seat Pricing'],
+      },
+      {
+        id: 'rapid-mvp-sprint',
+        title: 'High-Velocity MVP Launch Sprints',
+        category: 'Startup Execution',
+        imageSrc: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Engineering workstation building and shipping an MVP core feature set rapidly',
+        techTags: ['4–6 Week MVP', 'Lean Scope', 'Investor Ready'],
+      },
+      {
+        id: 'cross-device-saas',
+        title: 'Responsive Web & Mobile Companion',
+        category: 'Unified Product',
+        imageSrc: 'https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Synchronized SaaS product interfaces running seamlessly across desktop and mobile',
+        techTags: ['PWA Ready', 'Shared API', 'Real-Time Sync'],
+      },
+      {
+        id: 'saas-data-isolation',
+        title: 'Tenant-Isolated Postgres Data',
+        category: 'Data Architecture',
+        imageSrc: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Database architecture enforcing strict row-level tenant isolation',
+        techTags: ['Row-Level Security', 'PostgreSQL', 'Redis Queue'],
+      },
+      {
+        id: 'onboarding-telemetry',
+        title: 'Product Analytics & Cohort Tracking',
+        category: 'Growth Telemetry',
+        imageSrc: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1000&q=80',
+        alt: 'SaaS growth metrics visualizing activation funnels and feature adoption',
+        techTags: ['PostHog', 'Cohort Funnels', 'Feature Flags'],
+      },
+      {
+        id: 'sso-rbac',
+        title: 'SSO, Invites & Team Permissions',
+        category: 'Enterprise Readiness',
+        imageSrc: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Enterprise SSO and role-based team permission controls',
+        techTags: ['Auth / OAuth2', 'Org Invites', 'RBAC Policies'],
+      },
+      {
+        id: 'continuous-shipping',
+        title: 'CI/CD & Zero-Downtime Upgrades',
+        category: 'Release Velocity',
+        imageSrc: 'https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Automated SaaS deployment pipeline shipping daily feature iterations safely',
+        techTags: ['Preview Branches', 'Auto Migrations', 'Vercel / AWS'],
+      },
+    ],
+    metrics: [
+      { value: '4–6 Wks', label: 'MVP Time-to-Market', desc: 'Focused core build designed to onboard early paying users fast' },
+      { value: '100%', label: 'Multi-Tenant Safe', desc: 'Strict organization scoping across every database query' },
+      { value: '99.95%', label: 'Billing Sync Accuracy', desc: 'Idempotent webhook handlers keeping seats and entitlements in sync' },
+      { value: '10x', label: 'Scale Headroom', desc: 'Clean TypeScript foundation ready for v2 without a rewrite' },
+    ],
+    pillars: [
+      {
+        number: '01',
+        tag: 'LEAN MVP EXECUTION',
+        title: 'Ship the Core Loop First',
+        iconName: 'Rocket',
+        desc: 'We ruthlessly prioritize the flagship workflow that proves product-market fit, skipping bloat so you reach live beta users and investors weeks faster.',
+        specs: ['Product Scoping', 'Interactive Prototypes', 'Weekly Demos'],
+      },
+      {
+        number: '02',
+        tag: 'MULTI-TENANT CORE',
+        title: 'Organizations, Roles & Billing Built-In',
+        iconName: 'Layers',
+        desc: 'Production-ready authentication, team invitations, workspace switching, and Stripe subscription tiers synced automatically via verified webhooks.',
+        specs: ['Org Workspaces', 'Stripe / Razorpay', 'Role Permissions'],
+      },
+      {
+        number: '03',
+        tag: 'SCALABLE BACKEND',
+        title: 'Clean Foundation—No Throwaway Code',
+        iconName: 'Database',
+        desc: 'Unlike fragile no-code prototypes, your MVP launches on clean TypeScript, Postgres, and modular APIs ready to scale seamlessly to 100k+ users.',
+        specs: ['Next.js + Postgres', 'Background Jobs', 'Rate Limiting'],
+      },
+      {
+        number: '04',
+        tag: 'GROWTH TELEMETRY',
+        title: 'Instrumentation for Activation & Churn',
+        iconName: 'TrendingUp',
+        desc: 'Built-in event funnels, feature flags, and usage telemetry show exactly where users convert, stall, or upgrade from day one.',
+        specs: ['Activation Funnels', 'Feature Flags', 'Usage Metering'],
+      },
+    ],
+    codeSnippet: {
+      filename: 'src/lib/saas/billing-webhook.ts',
+      language: 'typescript',
+      code: `// Idempotent Subscription Entitlement Sync
+export async function syncTenantEntitlements(event: StripeEvent) {
+  const subscription = event.data.object;
+  const orgId = subscription.metadata.organizationId;
+
+  await db.organization.update({
+    where: { id: orgId },
+    data: {
+      planTier: mapPriceToPlan(subscription.items.data[0].price.id),
+      subscriptionStatus: subscription.status,
+      seatLimit: Number(subscription.items.data[0].quantity ?? 5),
+      currentPeriodEnd: new Date(subscription.current_period_end * 1000),
+    },
+  });
+}`,
+    },
+    pipeline: [
+      { step: '01', title: 'MVP Scope & Wireframe Sprint', desc: 'Narrowing down the highest-value core features and clickable user flows.' },
+      { step: '02', title: 'Multi-Tenant Core & Auth Setup', desc: 'Standing up database tenancy, SSO/auth, and subscription billing early.' },
+      { step: '03', title: 'Core Product Feature Sprints', desc: 'Shipping weekly testable builds to a live staging environment.' },
+      { step: '04', title: 'Beta Launch & Telemetry Tuning', desc: 'Onboarding initial users, monitoring funnels, and planning v1.1.' },
+    ],
+  },
+
+  'business-portals': {
+    id: 'business-portals',
+    slug: 'business-portals',
+    aliases: ['business portals', 'business-portals', 'enterprise-applications', 'portals'],
+    number: '15',
+    name: 'Business Portals & Enterprise Applications',
+    eyebrow: 'PORTALS & ENTERPRISE APPS',
+    title: 'Unified Business Portals.',
+    titleHighlight: 'Control Across Every Team.',
+    description:
+      'Self-service client portals, vendor onboarding hubs, dealer networks, and internal enterprise web applications engineered to replace scattered spreadsheets and email threads.',
+    primaryCTA: {
+      text: 'Architect your portal',
+      href: '/contact',
+    },
+    secondaryCTA: {
+      text: 'Explore portal capabilities',
+      href: '#architecture',
+    },
+    cards: [
+      {
+        id: 'client-portal',
+        title: 'Self-Service Client & Partner Hubs',
+        category: 'Customer Experience',
+        imageSrc: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Enterprise team collaborating on a unified partner and client web portal',
+        techTags: ['Client Portal', 'Live Status', 'Document Vault'],
+      },
+      {
+        id: 'executive-reporting',
+        title: 'Executive Operations Dashboards',
+        category: 'Enterprise BI',
+        imageSrc: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Executive portal displaying regional performance charts and branch KPIs',
+        techTags: ['Branch Rollups', 'SLA Alerts', 'Scheduled Exports'],
+      },
+      {
+        id: 'approval-engines',
+        title: 'Multi-Stage Approval Workflows',
+        category: 'Governance & Ops',
+        imageSrc: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Digital enterprise operations review and multi-stage financial approval flow',
+        techTags: ['Sign-Off Chains', 'Audit Logs', 'Notifications'],
+      },
+      {
+        id: 'vendor-billing',
+        title: 'Vendor Onboarding & Invoicing',
+        category: 'Procurement Portals',
+        imageSrc: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Vendor invoice reconciliation and enterprise financial statement portal',
+        techTags: ['KYC Upload', 'PO Matching', 'Payout Tracking'],
+      },
+      {
+        id: 'sso-governance',
+        title: 'Enterprise SSO & Role Permissions',
+        category: 'Access Control',
+        imageSrc: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Zero-trust enterprise identity portal enforcing granular role policies',
+        techTags: ['SAML / Azure AD', 'Department Scopes', 'Audit Trail'],
+      },
+      {
+        id: 'portal-telemetry',
+        title: 'Cross-Branch Data Aggregation',
+        category: 'Unified Data Layer',
+        imageSrc: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Centralized enterprise database consolidating regional branch records',
+        techTags: ['Real-Time Sync', 'Indexed Search', 'Bulk Import'],
+      },
+      {
+        id: 'helpdesk-ops',
+        title: 'Ticketing & Service Desk Consoles',
+        category: 'Support Portals',
+        imageSrc: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Operations control center managing partner requests and live SLA timers',
+        techTags: ['SLA Escalation', 'Internal Notes', 'Email Threading'],
+      },
+      {
+        id: 'portal-revenue',
+        title: 'Dealer & B2B Order Portals',
+        category: 'B2B Commerce',
+        imageSrc: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
+        alt: 'B2B wholesale ordering portal with tiered dealer pricing and stock status',
+        techTags: ['Tiered Pricing', 'Credit Limits', 'Quick Reorder'],
+      },
+    ],
+    metrics: [
+      { value: '65%', label: 'Fewer Support Emails', desc: 'Clients and vendors self-serve invoices, status, and files 24/7' },
+      { value: '100%', label: 'Role-Scoped Access', desc: 'Department, branch, and partner visibility rules enforced cleanly' },
+      { value: '<100ms', label: 'Search & Filtering', desc: 'Instant server-side lookup across hundreds of thousands of rows' },
+      { value: '99.99%', label: 'Enterprise Uptime', desc: 'Automated health checks and zero-downtime release windows' },
+    ],
+    pillars: [
+      {
+        number: '01',
+        tag: 'SELF-SERVICE PORTALS',
+        title: 'Clients, Vendors & Dealers Empowered',
+        iconName: 'Globe',
+        desc: 'Dedicated branded portals where external partners upload KYC docs, track shipments, download GST/tax invoices, and submit service requests directly.',
+        specs: ['White-Label UI', 'Document Vaults', 'Live Status Timelines'],
+      },
+      {
+        number: '02',
+        tag: 'ENTERPRISE WORKFLOWS',
+        title: 'Multi-Level Approvals & Audit Trails',
+        iconName: 'Workflow',
+        desc: 'Codify complex procurement limits, HR requests, and compliance sign-offs with automated reminders and tamper-proof audit histories.',
+        specs: ['Conditional Routing', 'Email & WhatsApp Alerts', 'Audit Export'],
+      },
+      {
+        number: '03',
+        tag: 'IDENTITY & SECURITY',
+        title: 'SSO, MFA & Granular Permissions',
+        iconName: 'ShieldCheck',
+        desc: 'Connect Microsoft Entra ID / Google Workspace SSO and enforce strict row-level visibility between branches, managers, and external partners.',
+        specs: ['SAML / OIDC SSO', 'Row-Level Permissions', 'Session Auditing'],
+      },
+      {
+        number: '04',
+        tag: 'SYSTEM UNIFICATION',
+        title: 'Live Sync with Existing ERP & CRM',
+        iconName: 'Server',
+        desc: 'Two-way adapters keep your new portal synchronized with Tally, SAP, Zoho, Salesforce, or internal SQL databases without double entry.',
+        specs: ['Bi-Directional Sync', 'Retry Queues', 'Data Validation'],
+      },
+    ],
+    codeSnippet: {
+      filename: 'src/lib/portal/rbac-policy.ts',
+      language: 'typescript',
+      code: `// Granular Enterprise Portal Access Guard
+export async function getScopedPortalRecords(session: PortalSession) {
+  const scopeFilter =
+    session.role === 'SUPER_ADMIN'
+      ? {}
+      : session.role === 'BRANCH_MANAGER'
+        ? { branchId: { in: session.assignedBranchIds } }
+        : { organizationId: session.organizationId };
+
+  return db.portalOrder.findMany({
+    where: { ...scopeFilter, archivedAt: null },
+    orderBy: { createdAt: 'desc' },
+    take: 50,
+  });
+}`,
+    },
+    pipeline: [
+      { step: '01', title: 'Stakeholder & Process Mapping', desc: 'Auditing manual spreadsheets, approval delays, and partner touchpoints.' },
+      { step: '02', title: 'Role Matrix & Portal UX Design', desc: 'Defining clear dashboards tailored to admins, staff, and external users.' },
+      { step: '03', title: 'Portal Build & ERP/CRM Sync', desc: 'Engineering fast tables, workflows, SSO, and background sync jobs.' },
+      { step: '04', title: 'Staged Rollout & Onboarding', desc: 'Piloting with key branches/vendors before full organization cutover.' },
+    ],
+  },
+
+  'api-integrations': {
+    id: 'api-integrations',
+    slug: 'api-integrations',
+    aliases: ['api', 'apis', 'api-development', 'api-integrations', 'api development & third-party integrations'],
+    number: '16',
+    name: 'API Development & Third-Party Integrations',
+    eyebrow: 'APIS & INTEGRATIONS',
+    title: 'Connected Systems at Scale.',
+    titleHighlight: 'REST, GraphQL & Webhooks.',
+    description:
+      'High-throughput REST and GraphQL APIs alongside resilient third-party integrations—connecting payment gateways, ERPs, CRMs, logistics providers, and AI models with zero dropped events.',
+    primaryCTA: {
+      text: 'Design your API layer',
+      href: '/contact',
+    },
+    secondaryCTA: {
+      text: 'Explore integration architecture',
+      href: '#architecture',
+    },
+    cards: [
+      {
+        id: 'api-gateway-mesh',
+        title: 'REST, GraphQL & RPC Gateways',
+        category: 'Core API Engineering',
+        imageSrc: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
+        alt: 'High-speed hardware and API routing pathways processing interconnected requests',
+        techTags: ['REST / OpenAPI', 'GraphQL', 'gRPC / tRPC'],
+      },
+      {
+        id: 'global-webhooks',
+        title: 'Event-Driven Webhook Pipelines',
+        category: 'Async Reliability',
+        imageSrc: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Global distributed cloud network syncing real-time API webhooks across services',
+        techTags: ['Idempotency Keys', 'Dead-Letter Queue', 'HMAC Signed'],
+      },
+      {
+        id: 'backend-clusters',
+        title: 'Rate-Limited Edge Microservices',
+        category: 'High Concurrency',
+        imageSrc: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Clustered API servers managing burst traffic with Redis rate limiting',
+        techTags: ['Redis Rate Limit', 'Connection Pool', 'Sub-50ms'],
+      },
+      {
+        id: 'sdk-contracts',
+        title: 'Typed OpenAPI Specs & SDKs',
+        category: 'Developer Experience',
+        imageSrc: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Strongly typed TypeScript API contracts and validation schemas in editor',
+        techTags: ['OpenAPI 3.1', 'Zod Validation', 'Versioned'],
+      },
+      {
+        id: 'payment-logistics',
+        title: 'Payment, Shipping & GST Connectors',
+        category: 'Third-Party Bridges',
+        imageSrc: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Payment gateway and commerce API checkout transaction verification',
+        techTags: ['Stripe / Razorpay', 'Shiprocket / FedEx', 'WhatsApp API'],
+      },
+      {
+        id: 'data-sync-etl',
+        title: 'Bi-Directional CRM & ERP Sync',
+        category: 'System Consolidation',
+        imageSrc: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Structured database synchronization between external CRMs and core storage',
+        techTags: ['HubSpot / Zoho', 'Salesforce', 'Delta Sync'],
+      },
+      {
+        id: 'api-security',
+        title: 'OAuth2, JWT & mTLS Authorization',
+        category: 'Endpoint Security',
+        imageSrc: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Cryptographic token verification securing API payloads in transit',
+        techTags: ['OAuth2 / PKCE', 'Scoped API Keys', 'HMAC Signing'],
+      },
+      {
+        id: 'api-telemetry',
+        title: 'Latency, Error & Quota Telemetry',
+        category: 'API Observability',
+        imageSrc: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Real-time API observability charts tracking P99 latency and throughput',
+        techTags: ['P99 Tracking', 'Structured Logs', 'Retry Alerts'],
+      },
+    ],
+    metrics: [
+      { value: '<45ms', label: 'P95 API Response', desc: 'Edge-cached endpoints and pooled database connections' },
+      { value: 'Zero', label: 'Dropped Webhooks', desc: 'Persistent queues with exponential backoff and dead-letter replay' },
+      { value: '100%', label: 'Schema Validated', desc: 'Strict input/output runtime validation on every payload' },
+      { value: '99.99%', label: 'Gateway Uptime', desc: 'Circuit breakers isolating third-party partner outages' },
+    ],
+    pillars: [
+      {
+        number: '01',
+        tag: 'API DESIGN & CONTRACTS',
+        title: 'Clean, Versioned REST & GraphQL APIs',
+        iconName: 'Code2',
+        desc: 'Predictable resource naming, pagination standards, interactive OpenAPI documentation, and backward-compatible versioning for internal and partner apps.',
+        specs: ['OpenAPI 3.1 Docs', 'Cursor Pagination', 'Strict Error Codes'],
+      },
+      {
+        number: '02',
+        tag: 'RESILIENT INTEGRATIONS',
+        title: 'Fault-Tolerant Third-Party Bridges',
+        iconName: 'Workflow',
+        desc: 'Connecting Stripe, Razorpay, Shopify, HubSpot, Zoho, WhatsApp Cloud API, or logistics APIs with circuit breakers, retries, and idempotency keys.',
+        specs: ['Exponential Backoff', 'Circuit Breakers', 'Dead-Letter Replay'],
+      },
+      {
+        number: '03',
+        tag: 'SECURITY & QUOTAS',
+        title: 'OAuth2, Signed Webhooks & Rate Limits',
+        iconName: 'ShieldCheck',
+        desc: 'Cryptographic HMAC signature verification, short-lived JWTs, scoped partner keys, and Redis sliding-window throttling against abuse.',
+        specs: ['HMAC Verification', 'Redis Throttling', 'Scoped Tokens'],
+      },
+      {
+        number: '04',
+        tag: 'PERFORMANCE & OBSERVABILITY',
+        title: 'Sub-50ms Caching & Request Tracing',
+        iconName: 'Server',
+        desc: 'Structured request-ID logging, webhook delivery inspectors, and response caching so every external call is traceable end-to-end.',
+        specs: ['Request Tracing', 'Delivery Logs', 'Latency SLAs'],
+      },
+    ],
+    codeSnippet: {
+      filename: 'src/lib/integrations/resilient-webhook.ts',
+      language: 'typescript',
+      code: `// Idempotent Signed Webhook Consumer with Dead-Letter Fallback
+export async function handlePartnerWebhook(rawBody: string, signature: string) {
+  verifyHmacSignature(rawBody, signature, process.env.PARTNER_WEBHOOK_SECRET!);
+  const event = WebhookPayloadSchema.parse(JSON.parse(rawBody));
+
+  const alreadyProcessed = await redis.set(\`wh:\${event.id}\`, '1', 'EX', 86400, 'NX');
+  if (!alreadyProcessed) return { status: 'duplicate_ignored' };
+
+  try {
+    await processPartnerEvent(event);
+    return { status: 'processed' };
+  } catch (err) {
+    await deadLetterQueue.add('retry-webhook', { event, error: String(err) });
+    throw err;
+  }
+}`,
+    },
+    pipeline: [
+      { step: '01', title: 'Contract & Auth Discovery', desc: 'Reviewing partner API limits, webhook formats, and data mapping rules.' },
+      { step: '02', title: 'Schema & Adapter Engineering', desc: 'Writing typed adapters, HMAC verification, and queue workers.' },
+      { step: '03', title: 'Chaos & Replay Testing', desc: 'Simulating timeouts, duplicate events, and partial payload failures.' },
+      { step: '04', title: 'Production Monitoring & Alerts', desc: 'Deploying latency dashboards and dead-letter alert notifications.' },
+    ],
+  },
+
+  'cyber-security': {
+    id: 'cyber-security',
+    slug: 'cyber-security',
+    aliases: ['cyber security', 'cyber-security', 'security', 'cyber security solutions'],
+    number: '17',
+    name: 'Cyber Security Solutions',
+    eyebrow: 'CYBER SECURITY & ZERO TRUST',
+    title: 'Proactive Cyber Defense.',
+    titleHighlight: 'Zero-Trust Infrastructure.',
+    description:
+      'End-to-end application hardening, vulnerability audits, Cloudflare WAF/DDoS protection, Zero-Trust IAM, and DevSecOps compliance protecting your customer data and brand reputation.',
+    primaryCTA: {
+      text: 'Book a security audit',
+      href: '/contact',
+    },
+    secondaryCTA: {
+      text: 'Review security controls',
+      href: '#architecture',
+    },
+    cards: [
+      {
+        id: 'app-hardening',
+        title: 'OWASP Application Hardening',
+        category: 'AppSec Engineering',
+        imageSrc: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Cyber security digital shield hardware illustrating network and application protection',
+        techTags: ['OWASP Top 10', 'CSP & Headers', 'SQLi / XSS Guard'],
+      },
+      {
+        id: 'zero-trust-iam',
+        title: 'Zero-Trust Auth & Access Control',
+        category: 'Identity Security',
+        imageSrc: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Enterprise zero-trust authentication shield verifying device and user identity',
+        techTags: ['MFA / Passkeys', 'Least Privilege', 'JWT Rotation'],
+      },
+      {
+        id: 'encryption-cryptography',
+        title: 'End-to-End Encryption & Key Vaults',
+        category: 'Data Protection',
+        imageSrc: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Encrypted binary streams protecting sensitive database records at rest and in transit',
+        techTags: ['TLS 1.3', 'AES-256-GCM', 'KMS Secrets'],
+      },
+      {
+        id: 'waf-ddos-edge',
+        title: 'Edge WAF & DDoS Mitigation',
+        category: 'Network Defense',
+        imageSrc: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Edge firewall server nodes filtering malicious traffic spikes before origin',
+        techTags: ['Cloudflare WAF', 'Bot Mitigation', 'L7 DDoS Shield'],
+      },
+      {
+        id: 'devsecops-scanning',
+        title: 'CI/CD SAST & Dependency Scanning',
+        category: 'DevSecOps Pipeline',
+        imageSrc: 'https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Automated pipeline scanning dependencies and secrets before code deployment',
+        techTags: ['SAST / DAST', 'Secret Scanning', 'CVE Alerts'],
+      },
+      {
+        id: 'cloud-perimeter',
+        title: 'Cloud VPC & Firewall Segmentation',
+        category: 'Cloud Security',
+        imageSrc: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Global cloud security perimeter isolating private database subnets',
+        techTags: ['Private VPC', 'Security Groups', 'Zero Public DBs'],
+      },
+      {
+        id: 'vulnerability-telemetry',
+        title: 'Real-Time Intrusion Telemetry',
+        category: 'Threat Detection',
+        imageSrc: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Security telemetry analysis spotting anomalous request patterns immediately',
+        techTags: ['SIEM Alerts', 'Audit Logs', 'Anomaly Rules'],
+      },
+      {
+        id: 'secure-apis',
+        title: 'API Abuse & Rate-Limit Defense',
+        category: 'API Security',
+        imageSrc: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Protected API gateway architecture enforcing cryptographic authentication',
+        techTags: ['Token Buckets', 'Payload Limits', 'CORS Strict'],
+      },
+    ],
+    metrics: [
+      { value: '100%', label: 'OWASP Coverage', desc: 'Systematic remediation across injection, auth, and SSRF vectors' },
+      { value: 'TLS 1.3', label: 'In-Transit Privacy', desc: 'Strict HSTS, forward secrecy, and encrypted KMS secret storage' },
+      { value: '<5 Min', label: 'Threat Alerting', desc: 'Automated anomaly detection across auth and API endpoints' },
+      { value: 'Zero', label: 'Exposed Databases', desc: 'Private VPC isolation with least-privilege IAM credentials' },
+    ],
+    pillars: [
+      {
+        number: '01',
+        tag: 'APPLICATION HARDENING',
+        title: 'OWASP Audits & Secure Code Remediation',
+        iconName: 'ShieldCheck',
+        desc: 'Deep code-level audits fixing broken access controls, CSRF/XSS, insecure deserialization, strict CSP headers, and API input validation.',
+        specs: ['Pen-Test Remediation', 'Strict CSP / HSTS', 'Schema Validation'],
+      },
+      {
+        number: '02',
+        tag: 'CLOUD & EDGE PERIMETER',
+        title: 'WAF, DDoS Mitigation & VPC Isolation',
+        iconName: 'Server',
+        desc: 'Managed Cloudflare WAF rulesets, bot rate-limiting, private subnet isolation, and encrypted backups immune to ransomware tampering.',
+        specs: ['Cloudflare WAF', 'Private Subnets', 'Immutable Backups'],
+      },
+      {
+        number: '03',
+        tag: 'IDENTITY & SECRETS',
+        title: 'Zero-Trust Auth & Secret Governance',
+        iconName: 'Database',
+        desc: 'Enforcing MFA, short-lived session rotation, KMS envelope encryption, and zero plaintext credentials in repositories or logs.',
+        specs: ['Passkeys & MFA', 'KMS Encryption', 'Secret Scanning'],
+      },
+      {
+        number: '04',
+        tag: 'DEVSECOPS & COMPLIANCE',
+        title: 'Automated CVE & Audit Pipelines',
+        iconName: 'Terminal',
+        desc: 'Continuous vulnerability gates in GitHub Actions, structured access audit logs, and technical readiness aligned with SOC2 / ISO 27001 practices.',
+        specs: ['Dependency Audits', 'Audit Logging', 'Incident Playbooks'],
+      },
+    ],
+    codeSnippet: {
+      filename: 'src/middleware/security-headers.ts',
+      language: 'typescript',
+      code: `// Hardened HTTP Security Policy & Edge Rate Limiter
+export function applySecurityPolicy(response: NextResponse, nonce: string) {
+  response.headers.set(
+    'Content-Security-Policy',
+    \`default-src 'self'; script-src 'self' 'nonce-\${nonce}'; object-src 'none'; frame-ancestors 'none';\`
+  );
+  response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+  response.headers.set('X-Content-Type-Options', 'nosniff');
+  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  return response;
+}`,
+    },
+    pipeline: [
+      { step: '01', title: 'Threat Modeling & Surface Audit', desc: 'Scanning repos, cloud IAM, DNS, and API endpoints for vulnerabilities.' },
+      { step: '02', title: 'Code & Header Hardening', desc: 'Patching auth flaws, SQL/XSS risks, and strict CSP/TLS policies.' },
+      { step: '03', title: 'WAF, VPC & Secret Lockdown', desc: 'Deploying edge firewalls, KMS rotation, and immutable backup policies.' },
+      { step: '04', title: 'Continuous Alerts & Retests', desc: 'Setting up automated CI scanners and periodic security verification.' },
+    ],
+  },
+
+  'software-maintenance': {
+    id: 'software-maintenance',
+    slug: 'software-maintenance',
+    aliases: ['software maintenance', 'software-maintenance', 'technical-support', 'maintenance & support'],
+    number: '18',
+    name: 'Software Maintenance & Technical Support',
+    eyebrow: 'MAINTENANCE & TECH SUPPORT',
+    title: 'Always-On Engineering Care.',
+    titleHighlight: 'Reliability Without Overhead.',
+    description:
+      'Proactive SLA-backed software maintenance, L2/L3 debugging, security patching, dependency upgrades, performance tuning, and 24/7 uptime monitoring so your systems stay fast and dependable.',
+    primaryCTA: {
+      text: 'Get ongoing support',
+      href: '/contact',
+    },
+    secondaryCTA: {
+      text: 'View SLA coverage',
+      href: '#architecture',
+    },
+    cards: [
+      {
+        id: 'uptime-telemetry',
+        title: '24/7 Uptime & Error Telemetry',
+        category: 'Proactive Monitoring',
+        imageSrc: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Engineering operations dashboard monitoring live uptime and latency SLAs',
+        techTags: ['24/7 Checks', 'Sentry APM', 'Instant Alerts'],
+      },
+      {
+        id: 'incident-triage',
+        title: 'Rapid L2/L3 Bug Resolution',
+        category: 'Technical Support',
+        imageSrc: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Dedicated technical support specialist diagnosing and resolving software issues',
+        techTags: ['SLA Response', 'Root Cause Fix', 'Hotfix Pipeline'],
+      },
+      {
+        id: 'dependency-upgrades',
+        title: 'Framework & OS Patch Upgrades',
+        category: 'Lifecycle Care',
+        imageSrc: 'https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Automated staging tests validating framework and security dependency updates',
+        techTags: ['Next.js / Node LTS', 'CVE Patches', 'Staging Verified'],
+      },
+      {
+        id: 'performance-audits',
+        title: 'Database & Query Speed Tuning',
+        category: 'Performance Optimization',
+        imageSrc: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Performance diagnostics dashboard highlighting Core Web Vitals and SQL query improvements',
+        techTags: ['Index Tuning', 'Core Web Vitals', 'Cache Hit Ratio'],
+      },
+      {
+        id: 'server-stewardship',
+        title: 'Cloud Infrastructure & Backup Ops',
+        category: 'Ops Stewardship',
+        imageSrc: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Managed cloud server infrastructure with automated point-in-time backups',
+        techTags: ['Automated Backups', 'Restore Drills', 'SSL / DNS Ops'],
+      },
+      {
+        id: 'db-hygiene',
+        title: 'Database Health & Schema Hygiene',
+        category: 'Data Reliability',
+        imageSrc: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Database health telemetry ensuring safe migrations and zero storage bottlenecks',
+        techTags: ['Safe Migrations', 'Vacuum & Indexes', 'PITR Recovery'],
+      },
+      {
+        id: 'legacy-rescue',
+        title: 'Legacy Codebase Stabilization',
+        category: 'Refactoring',
+        imageSrc: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Clean TypeScript refactoring stabilizing fragile legacy modules',
+        techTags: ['Tech Debt Cleanup', 'Regression Tests', 'Docs'],
+      },
+      {
+        id: 'monthly-enhancements',
+        title: 'Continuous Feature Enhancements',
+        category: 'Product Evolution',
+        imageSrc: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Software developer shipping monthly UI and workflow improvements safely',
+        techTags: ['Monthly Retainer', 'UI Refinements', 'Roadmap Delivery'],
+      },
+    ],
+    metrics: [
+      { value: '<30m', label: 'Critical SLA Response', desc: 'Priority escalation for production downtime or checkout blocks' },
+      { value: '99.99%', label: 'Target Availability', desc: 'Synthetic probes and multi-region health monitoring 24/7' },
+      { value: 'Weekly', label: 'Security Patch Cadence', desc: 'Dependencies, runtimes, and CMS plugins verified in staging first' },
+      { value: 'Zero', label: 'Surprise Breakages', desc: 'Every update passes automated checks before production merge' },
+    ],
+    pillars: [
+      {
+        number: '01',
+        tag: 'SLA SUPPORT & DEBUGGING',
+        title: 'Rapid L2/L3 Engineering Response',
+        iconName: 'CheckCircle2',
+        desc: 'Direct access to senior full-stack engineers—no script-reading helpdesks—resolving production edge cases, API failures, and UI regressions fast.',
+        specs: ['Priority Triage', 'Root Cause Analysis', 'Monthly Hours Bank'],
+      },
+      {
+        number: '02',
+        tag: 'PATCHES & UPGRADES',
+        title: 'Staged Dependency & Runtime Care',
+        iconName: 'Cpu',
+        desc: 'Keep React, Next.js, Node, mobile SDKs, and WordPress plugins continuously patched against CVEs without breaking live customer workflows.',
+        specs: ['CVE Remediation', 'Staging Preview QA', 'Mobile Store Compliance'],
+      },
+      {
+        number: '03',
+        tag: 'OBSERVABILITY & BACKUPS',
+        title: '24/7 Telemetry & Tested Restores',
+        iconName: 'Database',
+        desc: 'Real-time error tracking, slow-query alerts, SSL renewal checks, and scheduled automated restore drills guaranteeing business continuity.',
+        specs: ['Sentry & Uptime', 'Verified Backups', 'SSL & DNS Watch'],
+      },
+      {
+        number: '04',
+        tag: 'CONTINUOUS IMPROVEMENT',
+        title: 'Speed Tuning & Incremental Features',
+        iconName: 'TrendingUp',
+        desc: 'Use unused support retainer bandwidth for Core Web Vitals optimization, conversion tweaks, analytics integrations, and small feature releases.',
+        specs: ['Flexible Backlog', 'CWV Optimization', 'Quarterly Health Report'],
+      },
+    ],
+    codeSnippet: {
+      filename: 'src/lib/ops/health-probe.ts',
+      language: 'typescript',
+      code: `// Synthetic Production Health & Dependency SLA Probe
+export async function runOperationalHealthCheck() {
+  const startedAt = performance.now();
+  const [dbOk, redisOk, queueDepth] = await Promise.all([
+    checkPostgresLatency(),
+    checkRedisPing(),
+    getFailedJobCount(),
+  ]);
+
+  const healthy = dbOk && redisOk && queueDepth < 5;
+  return {
+    status: healthy ? 'operational' : 'degraded',
+    latencyMs: Math.round(performance.now() - startedAt),
+    checks: { database: dbOk, cache: redisOk, failedJobs: queueDepth },
+  };
+}`,
+    },
+    pipeline: [
+      { step: '01', title: 'Codebase & Infra Takeover Audit', desc: 'Documenting repos, hosting credentials, backups, and open bugs.' },
+      { step: '02', title: 'Monitoring & Alert Setup', desc: 'Installing uptime probes, error tracking, and staging safeguards.' },
+      { step: '03', title: 'Patching & Stabilization Sprint', desc: 'Clearing overdue security patches, slow queries, and recurring errors.' },
+      { step: '04', title: 'Ongoing Monthly Stewardship', desc: 'Predictable SLA support, uptime reports, and incremental enhancements.' },
+    ],
+  },
 };
 
 export function getDevelopService(slug: string): DevelopServiceConfig | null {

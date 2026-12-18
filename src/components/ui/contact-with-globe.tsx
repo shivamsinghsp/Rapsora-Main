@@ -784,9 +784,13 @@ export default function ContactWithGlobe({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: smoothEase }}
-            className="inline-flex items-center px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-400/30"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.12)]"
           >
-            <span className="text-sm text-rose-500 font-medium">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            <span className="text-sm text-emerald-600 dark:text-emerald-400 font-medium">
               {subtitle}
             </span>
           </motion.div>
@@ -845,8 +849,8 @@ export default function ContactWithGlobe({
                   }}
                   className="group flex items-center gap-3 w-fit text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors duration-200"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 group-hover:border-rose-300 dark:group-hover:border-rose-500/40 group-hover:bg-rose-50 dark:group-hover:bg-rose-500/10 flex items-center justify-center shrink-0 transition-all duration-200">
-                    <Icon className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 group-hover:text-rose-500 dark:group-hover:text-rose-400 transition-colors duration-200" />
+                  <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 group-hover:border-emerald-300 dark:group-hover:border-emerald-500/40 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-500/10 flex items-center justify-center shrink-0 transition-all duration-200">
+                    <Icon className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 group-hover:text-emerald-500 dark:group-hover:text-emerald-400 transition-colors duration-200" />
                   </div>
                   {label}
                 </motion.a>
@@ -895,7 +899,7 @@ export default function ContactWithGlobe({
                   role="status"
                   className="flex flex-col items-start gap-3 py-10"
                 >
-                  <CheckCircle2 className="w-8 h-8 text-rose-500" />
+                  <CheckCircle2 className="w-8 h-8 text-emerald-500" />
                   <p className="text-lg font-semibold text-zinc-900 dark:text-white">
                     Thanks — your message is on its way.
                   </p>
@@ -905,7 +909,7 @@ export default function ContactWithGlobe({
                   <button
                     type="button"
                     onClick={() => setStatus("idle")}
-                    className="mt-2 text-sm font-medium text-rose-500 hover:text-rose-400 underline-offset-4 hover:underline"
+                    className="mt-2 text-sm font-medium text-emerald-500 hover:text-emerald-400 underline-offset-4 hover:underline"
                   >
                     Send another message
                   </button>

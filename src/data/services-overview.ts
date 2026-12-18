@@ -87,7 +87,7 @@ export const SERVICES_HERO_CONTENT = {
   secondaryCta: { label: 'Explore All Services', href: '#services-catalog' },
   stats: [
     { label: 'Disciplines', value: '04' },
-    { label: 'Core Services', value: '24' },
+    { label: 'Core Services', value: '27' },
     { label: 'Delivery Model', value: 'End-to-End' },
   ],
 } as const;
@@ -230,15 +230,6 @@ export const SERVICE_PILLARS: ServicePillarOverview[] = [
       },
       {
         number: '06',
-        name: 'End-to-End Web & Mobile Solutions',
-        href: '/services/web-development',
-        shortDesc:
-          'Unified backend APIs powering synced web dashboards, customer portals, and companion mobile experiences.',
-        tags: ['Shared APIs', 'Auth & Roles', 'Real-Time Sync'],
-        icon: 'GitBranch',
-      },
-      {
-        number: '07',
         name: 'E-commerce Application & Management',
         href: '/services/ecommerce',
         shortDesc:
@@ -247,7 +238,7 @@ export const SERVICE_PILLARS: ServicePillarOverview[] = [
         icon: 'ShoppingCart',
       },
       {
-        number: '08',
+        number: '07',
         name: 'AI Chatbot & Audio Bot Solutions',
         href: '/services/ai-chatbot',
         shortDesc:
@@ -256,7 +247,7 @@ export const SERVICE_PILLARS: ServicePillarOverview[] = [
         icon: 'Terminal',
       },
       {
-        number: '09',
+        number: '08',
         name: 'Cloud-Based Solutions & Deployment',
         href: '/services/cloud-deployment',
         shortDesc:
@@ -265,7 +256,7 @@ export const SERVICE_PILLARS: ServicePillarOverview[] = [
         icon: 'Cloud',
       },
       {
-        number: '10',
+        number: '09',
         name: 'Enterprise Resource Planning (ERP)',
         href: '/services/erp',
         shortDesc:
@@ -274,13 +265,52 @@ export const SERVICE_PILLARS: ServicePillarOverview[] = [
         icon: 'Database',
       },
       {
-        number: '11',
+        number: '10',
         name: 'Customer Relationship Management (CRM)',
         href: '/services/crm',
         shortDesc:
           'Tailored lead pipelines, automated follow-ups, and role-based client portals built around your sales cycle.',
         tags: ['Pipelines', 'Lead Tracking', 'Custom Portals'],
         icon: 'UserCheck',
+      },
+      {
+        number: '11',
+        name: 'Custom Software Development',
+        href: '/services/custom-software-development',
+        shortDesc:
+          'Bespoke core software systems engineered around your exact domain logic, security, and scalability targets.',
+        tags: ['Domain Driven', 'Microservices', 'Full IP Ownership'],
+        icon: 'Code2',
+        featured: true,
+      },
+      {
+        number: '12',
+        name: 'SaaS & MVP Development',
+        href: '/services/saas-mvp-development',
+        shortDesc:
+          'Multi-tenant SaaS products and rapid 4–6 week startup MVPs with subscription billing and analytics.',
+        tags: ['Multi-Tenant', 'Stripe Billing', 'Fast Launch'],
+        icon: 'LayoutGrid',
+        featured: true,
+      },
+      {
+        number: '13',
+        name: 'WordPress & WooCommerce Development',
+        href: '/services/wordpress-woocommerce',
+        shortDesc:
+          'Lightweight custom Gutenberg themes, tailored plugins, and high-converting WooCommerce storefronts.',
+        tags: ['Gutenberg', 'WooCommerce', 'Custom Plugins'],
+        icon: 'ShoppingCart',
+      },
+      {
+        number: '14',
+        name: 'Cyber Security Solutions',
+        href: '/services/cyber-security',
+        shortDesc:
+          'OWASP hardening, Edge WAF/DDoS protection, Zero-Trust IAM, encryption, and automated DevSecOps audits.',
+        tags: ['OWASP Audits', 'Zero Trust', 'Cloudflare WAF'],
+        icon: 'ShieldCheck',
+        featured: true,
       },
     ],
   },
