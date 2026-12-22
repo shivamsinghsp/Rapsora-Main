@@ -69,6 +69,13 @@ export const SHOWCASE_THEMES = {
         ink: '#5c3b12',
         defaultMotif: 'blueprint' as ShowcaseMotif,
     },
+    civic: {
+        background: 'linear-gradient(120deg, #fff2e2 0%, #fce5ce 36%, #edf3fb 72%, #e6f4ea 100%)',
+        glowA: 'rgba(249, 115, 22, 0.32)',
+        glowB: 'rgba(22, 163, 74, 0.28)',
+        ink: '#0d2b5b',
+        defaultMotif: 'network' as ShowcaseMotif,
+    },
 } as const;
 
 export type ShowcaseTheme = keyof typeof SHOWCASE_THEMES;

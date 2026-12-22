@@ -184,5 +184,33 @@ export const PROJECTS: Project[] = [
                 caption: 'Plans to portfolio',
             },
         },
+    },
+    {
+        id: 'pledge-up',
+        title: 'PLEDGE',
+        subtitle: 'Unified digital governance platform for enterprise growth',
+        category: 'GovTech, Enterprise Platform & Governance',
+        description: 'We designed a unified digital governance platform for PLEDGE (Promoting Leadership and Enterprise for Development of Growth Engines) with DIEPA, Govt. of UP — connecting industrial parks, policy workflows, and enterprise growth.',
+        image: '/images/PLEDGE Unified Digital Governance Platform.png',
+        link: '/work',
+        color: '#F97316',
+        year: '2026',
+        client: 'PLEDGE · DIEPA',
+        tags: ['GovTech', 'Platform', 'Governance'],
+        metric: 'Unified Gov Portal',
+        metricLabel: 'Enterprise governance',
+        showcase: {
+            enabled: true,
+            order: 5,
+            headline: 'PLEDGE — unified digital governance for enterprise growth',
+            theme: 'civic',
+            motif: 'network',
+            backdropWord: 'GOVERNANCE',
+            photo: {
+                src: '/images/pledge-industrial-park.jpg',
+                alt: 'Modern planned industrial enterprise park with landscaped tree-lined avenue',
+                caption: 'Enterprise hubs, governed',
+            },
+        },
     }
 ];

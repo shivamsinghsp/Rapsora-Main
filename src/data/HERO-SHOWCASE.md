@@ -20,7 +20,7 @@ reword a slide.
 showcase: {
     enabled: true,            // false = hidden from the hero, kept in the data
     order: 5,                 // position; lower comes first
-    theme: 'lavender',        // sky | blush | lavender | mint | sand
+    theme: 'lavender',        // sky | blush | lavender | mint | sand | civic
     motif: 'editorial',       // optional: blueprint | logistics | facets | network | editorial (defaults to theme)
     backdropWord: 'PLATFORM', // optional: oversized background word (defaults to first category)
     headline: 'PledgeUp — …', // optional, defaults to "title — subtitle"

@@ -257,7 +257,7 @@ export function WorkHero({
                 </div>
 
                 {/* Interactive Project Switcher Dock */}
-                <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {safeWorks.map((item, idx) => {
                     const isActive = idx === safeActiveIndex;
                     return (

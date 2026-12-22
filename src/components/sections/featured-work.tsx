@@ -26,7 +26,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 <div
                     className="absolute inset-0 group-hover:opacity-80 transition-opacity duration-1000 grayscale-[20%] group-hover:grayscale-0"
                     style={{
-                        backgroundImage: `url(${project.image})`,
+                        backgroundImage: `url("${project.image}")`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center'
                     }}
